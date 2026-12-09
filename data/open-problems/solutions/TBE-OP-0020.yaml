@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0020
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0020.proved
+notes: >-
+  Yes. This formalizes the ZFC implication in Theorem 1.1 of José de Jesús
+  Pelayo Gómez, arXiv:2610.00639v1, https://arxiv.org/abs/2610.00639,
+  a 2026 preprint. A pointwise dominating family supplies a first parameter
+  for blocks meeting an infinite set and a second for its bounded intersections
+  with earlier members. At the stage assigned to the two parameters an almost
+  disjoint family captures the set. The recursion preserves arbitrarily late
+  blocks avoiding each finite subfamily of the corresponding tail. The theorem
+  addresses Roitman's cardinal implication only.
