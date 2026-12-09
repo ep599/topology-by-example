@@ -16,6 +16,8 @@ Lemmas 3.1–3.3. Given countably many pairs of families of finite sets, with ea
 offering a nonempty set beyond every bound, choose one set from each family. Place them
 in the order capture 0, reserve 0, capture 1, reserve 1, and so on. This makes each
 reserved set disjoint from every capture, even when the families use different partitions.
+
+This file was written by Codex (OpenAI, GPT-6) under the direction of Evgenii Pavlov.
 -/
 
 namespace TopologyByExample.OpenProblems.Solutions.Roitman

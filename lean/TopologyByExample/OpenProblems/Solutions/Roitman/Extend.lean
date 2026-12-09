@@ -17,6 +17,8 @@ subfamilies of the old sets must continue to miss arbitrarily late blocks from e
 relevant family, even after adding the new set. Simultaneously the new set must capture
 the trace of a safe set on arbitrarily late blocks. We enumerate the old indices and
 all reservation requirements. The finite sets chosen by `splitBlocks` realize both.
+
+This file was written by Codex (OpenAI, GPT-6) under the direction of Evgenii Pavlov.
 -/
 
 open Set Filter
