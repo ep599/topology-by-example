@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1771
+resolution: proved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1771.ch_hurewicz_square_menger_not_hurewicz
+notes: >-
+  Yes, assuming CH. The construction addresses Samet and Tsaban, SPM Bulletin 18,
+  Problem 3.4 (arXiv:math/0609401v2). It chooses two tagged sets in the Cantor group
+  whose union meets every Borel null set countably. A recursive selection from open
+  arrays makes the square Menger. The opposite-tag sums realize a Menger family
+  with unbounded gap lengths, which gives a continuous unbounded Baire-space image
+  of the square. The argument uses CH directly.
