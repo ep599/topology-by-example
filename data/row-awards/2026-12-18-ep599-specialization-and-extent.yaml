@@ -1,0 +1,18 @@
+id: 2026-12-18-ep599-specialization-and-extent
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+scope: all
+base_snapshot: 2026-12-18-ep599-averaged-cones
+head_snapshot: 2026-12-18-ep599-specialization-and-extent
+delta_bits_mature: 0.325103
+delta_bits_cooldown: 0.0
+points: 975
+waived: false
+notes: >-
+  Extent and size of closed discrete sets, hereditary paracompactness
+  of ordered spaces, homology and semiregularity of nonzero sign triples,
+  dyadic separation and a diagonal obstruction to alpha-one in the
+  Noetherian space of a maximal almost disjoint family.
