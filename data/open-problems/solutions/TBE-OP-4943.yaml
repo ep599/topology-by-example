@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4943
+resolution: literature_resolution
+side: consistent
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RealBoxScale.countablyParacompact
+forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+points: 90
+notes: >-
+  Under 𝔡 = ℵ₁ the scale argument for TBE-OP-0095 applies in particular to
+  countable open covers. See M. E. Rudin, Some Conjectures, Open Problems
+  in Topology (1990), §VII, p. 191, for paracompactness under 𝔟 = 𝔡.
+  This gives consistency, including in the random real model with 𝔠 = ℵ₂.
+  The ZFC countable paracompactness question remains open.

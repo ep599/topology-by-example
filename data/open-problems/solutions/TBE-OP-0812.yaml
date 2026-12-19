@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0812
+resolution: equivalent
+equivalent_to: TBE-OP-0577
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScheepersWqn.clopen_iff_selection
+notes: >-
+  The clopen selection characterization of Sakai and Bukovský–Haleš gives diagonal
+  selection on strongly zero-dimensional normal spaces. Under perfect normality,
+  encode the countably many clopens describing the selected rows of open sets by a
+  continuous map to Cantor space. Apply the real-line principle to its image and
+  pull the selections back. Conversely, diagonal selection forces every continuous
+  real image to be meagre. Choosing levels outside the ranges of normalized
+  continuous functions gives the required clopen refinements.

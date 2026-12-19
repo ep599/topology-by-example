@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Lipham Spaces
 subtitle: A Work-in-Progress Partial Classification of Nineteen Properties of Nondegenerate Dispersion-Free Biconnected T1 Spaces
-version: "0.1.4"
+version: "0.2.0"
 date: "2026-12-19"
 slice: lipham-spaces
 summary: >-
@@ -16,10 +16,9 @@ summary: >-
   a hypothetical Polish Lipham space (separable, completely metrizable,
   perfectly normal, paracompact, Lindelof, Baire, non-compact, non-sigma-compact,
   not locally connected, with a countable dispersion set) alongside homogeneity
-  and countable dense homogeneity. Lean 4-verified exclusion theorems (including
-  eight locally-connected hyperconnectedness obstructions via Hewitt's
-  dispersion-character resolvability theorem and separable hyperconnected CDH
-  homogeneity) restrict the nineteen-property classification to 871 candidate
-  profiles, of which 24 are realised by complete ZFC witnesses (including 11 of
-  the 24 locally-connected candidates) and 5 are realised conditionally under CH,
-  closing both truth values of all nineteen studied properties.
+  and countable dense homogeneity.
+  Finite stabilisers show that a separable countable dense homogeneous
+  Lipham space is strongly 2-homogeneous. The exclusion theorems leave
+  687 candidate profiles. The 64 profiles realised in ZFC include 12 of
+  the 24 locally connected candidates. Four further profiles are realised
+  under the continuum hypothesis.

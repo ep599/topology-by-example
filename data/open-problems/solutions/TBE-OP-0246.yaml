@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0246
+resolution: equivalent
+equivalent_to: TBE-OP-0004
+date: '2026-12-19'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PlaneInterior.op0246
+points: 180
+notes: >-
+  Attach a closed square to the northeast of a point maximizing the sum of the
+  coordinates. The continuum meets the square only at that corner, so collapsing
+  the square gives a retraction. The open half-plane beyond the supporting line
+  stays connected after removing the square, which preserves nonseparation.
+  Thus the restriction to nonempty interior is equivalent to the general
+  fixed-point question. The latter remains open here.

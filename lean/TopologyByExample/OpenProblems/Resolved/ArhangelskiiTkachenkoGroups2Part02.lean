@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Lucas Wiman, Evgenii Pavlov. All rights reserved.
+Copyright (c) 2026 Lucas Wiman, Evgenii Pavlov, David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Lucas Wiman, Evgenii Pavlov
+Authors: Lucas Wiman, Evgenii Pavlov, David R. MacIver
 -/
 module
 
@@ -9,8 +9,8 @@ import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 public import Mathlib.Analysis.Real.OfDigits
 import Mathlib.Data.Fintype.Order
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
-import Mathlib.Topology.Algebra.SeparationQuotient.Basic
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import TopologyByExample.Theorems.MarkovFree
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer018
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer022
 public import TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups2
@@ -1444,6 +1444,8 @@ Banach–Steinhaus provides uniform bounds on the lengths of the two
 families of linear combinations. We only compactify the target space.
 
 This file was written by Codex (OpenAI GPT-6) under the direction of Evgenii Pavlov.
+The free group application was adapted by Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 noncomputable section
@@ -1456,68 +1458,22 @@ namespace TopologyByExample.OpenProblems.Solutions.Equalizer
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-! ### Obtaining the Markov universal property
+/-! ### The Markov universal property -/
 
-Pass from the existing free topological group to its Hausdorff separation quotient.
-The continuous real functions on the generators still extend, so the generator map
-is an embedding for a Tychonoff space. -/
+private abbrev G (X : Type) := FreeTopGroup X
 
-private abbrev G (X : Type) [TopologicalSpace X] := SeparationQuotient (FreeTopGroup X)
-
-private def gen (x : X) : G X := SeparationQuotient.mk (FreeTopGroup.ι x)
-
-private theorem gen_cont : Continuous (gen : X → G X) :=
-  SeparationQuotient.continuous_mk.comp FreeTopGroup.continuous_ι
-
-private theorem gen_ext {H : Type} [Group H] {φ ψ : G X →* H}
-    (h : ∀ x, φ (gen x) = ψ (gen x)) : φ = ψ := by
-  have he : φ.comp SeparationQuotient.mkMonoidHom = ψ.comp SeparationQuotient.mkMonoidHom :=
-    FreeTopGroup.hom_ext h
-  ext x
-  obtain ⟨a, rfl⟩ := SeparationQuotient.surjective_mk x
-  exact DFunLike.congr_fun he a
-
-private theorem extend {H : Type} [Group H] [TopologicalSpace H]
-    [IsTopologicalGroup H] [T2Space H] (f : X → H) (hf : Continuous f) :
-    ∃ φ : G X →* H, Continuous φ ∧ ∀ x, φ (gen x) = f x := by
-  let L := FreeTopGroup.lift f
-  have hc : Continuous L := FreeTopGroup.continuous_lift hf
-  have hi : ∀ a b, Inseparable a b → L a = L b := fun _ _ h ↦ (h.map hc).eq
-  let φ : G X →* H :=
-    { toFun := SeparationQuotient.lift L hi
-      map_one' := map_one L
-      map_mul' := Quotient.ind₂ <| map_mul L }
-  exact ⟨φ, SeparationQuotient.continuous_lift hc, FreeTopGroup.lift_ι f⟩
+private abbrev gen (x : X) : G X := FreeTopGroup.ι x
 
 private theorem scalar (f : X → ℝ) (hf : Continuous f) :
     ∃ φ : G X →* Multiplicative ℝ, Continuous φ ∧ ∀ x, (φ (gen x)).toAdd = f x := by
-  obtain ⟨φ, hφ, h⟩ := extend (ofAdd ∘ f) (continuous_ofAdd.comp hf)
-  exact ⟨φ, hφ, fun x ↦ congrArg toAdd (h x)⟩
+  refine ⟨FreeTopGroup.lift (ofAdd ∘ f), FreeTopGroup.continuous_lift
+    (continuous_ofAdd.comp hf), fun x ↦ ?_⟩
+  rw [gen, FreeTopGroup.lift_ι]
+  rfl
 
 private theorem markov [T35Space X] : IsMarkovFreeTopGroup X (G X) gen := by
-  refine ⟨inferInstance, inferInstance, ?_, ?_⟩
-  · refine ⟨isInducing_iff_nhds.2 fun x ↦ le_antisymm
-      (tendsto_iff_comap.mp (gen_cont.tendsto x)) ?_, ?_⟩
-    · intro s hs
-      obtain ⟨U, hU, ho, hx⟩ := mem_nhds_iff.mp hs
-      obtain ⟨f, hc, hz, hone⟩ :=
-        CompletelyRegularSpace.completely_regular_isOpen x U ho hx
-      obtain ⟨φ, hφ, he⟩ := scalar (fun y ↦ (f y : ℝ)) (continuous_subtypeVal.comp hc)
-      refine mem_comap.mpr ⟨(toAdd ∘ φ) ⁻¹' ({1}ᶜ : Set ℝ), ?_, ?_⟩
-      · apply (continuous_toAdd.comp hφ).continuousAt.preimage_mem_nhds
-        exact isClosed_singleton.isOpen_compl.mem_nhds (by simp [he, hz])
-      · intro y hy
-        apply hU
-        by_contra h
-        exact hy (show (φ (gen y)).toAdd = 1 by rw [he, hone h]; rfl)
-    · intro x y he
-      by_contra h
-      obtain ⟨f, hf, hne⟩ := separatesPoints_continuous_of_t35Space h
-      obtain ⟨φ, _, hφ⟩ := scalar f hf
-      exact hne (by rw [← hφ, ← hφ, he])
-  · intro H _ _ _ _ f hf
-    obtain ⟨φ, hφ, he⟩ := extend f hf
-    exact ⟨φ, ⟨hφ, he⟩, fun ψ hψ ↦ gen_ext fun x ↦ (hψ.2 x).trans (he x).symm⟩
+  obtain ⟨hg, ht, hi, hl⟩ := FreeTopGroup.markov.{0, 0} (X := X)
+  exact ⟨hg, ht, hi.isEmbedding, fun H _ _ hH _ ↦ @hl H _ _ hH⟩
 
 /-! ### Pullback of scalar homomorphisms
 
@@ -1530,20 +1486,20 @@ private def dot (a : X →₀ ℤ) (f : X → ℝ) : ℝ :=
 private def abel : FreeTopGroup X →* Multiplicative (X →₀ ℤ) :=
   FreeTopGroup.lift fun x ↦ ofAdd (Finsupp.single x 1)
 
+omit [TopologicalSpace X] in
 private theorem eval (φ : G X →* Multiplicative ℝ) (g : FreeTopGroup X) :
-    (φ (SeparationQuotient.mk g)).toAdd =
+    (φ g).toAdd =
       dot (abel g).toAdd (fun x ↦ (φ (gen x)).toAdd) := by
   let f := fun x ↦ (φ (gen x)).toAdd
   let L : (X →₀ ℤ) →+ ℝ := Finsupp.liftAddHom fun x ↦ zmultiplesHom ℝ (f x)
-  have he : φ.comp SeparationQuotient.mkMonoidHom = L.toMultiplicative.comp abel := by
+  have he : φ = L.toMultiplicative.comp abel := by
     apply FreeTopGroup.hom_ext
     intro x
     change φ (gen x) = L.toMultiplicative (abel (FreeTopGroup.ι x))
     simp only [abel, FreeTopGroup.lift_ι, AddMonoidHom.toMultiplicative_apply_apply, toAdd_ofAdd,
         Finsupp.liftAddHom_apply, zmultiplesHom_apply, zero_smul, Finsupp.sum_single_index,
         one_smul, ofAdd_toAdd, L, f]
-  change ((φ.comp SeparationQuotient.mkMonoidHom) g).toAdd = _
-  rw [he]
+  rw [DFunLike.congr_fun he g]
   change L (abel g).toAdd = _
   simp only [Finsupp.liftAddHom_apply, Finsupp.sum, zmultiplesHom_apply, zsmul_eq_mul, dot, L, f]
 
@@ -1553,12 +1509,12 @@ private def Good (a : X → Y →₀ ℤ) : Prop :=
   ∀ f : Y → ℝ, Continuous f → Continuous (act a f)
 
 private def rep (φ : G X →* G Y) (x : X) : Y →₀ ℤ :=
-  (abel (SeparationQuotient.surjective_mk (φ (gen x))).choose).toAdd
+  (abel (φ (gen x))).toAdd
 
+omit [TopologicalSpace X] [TopologicalSpace Y] in
 private theorem rep_apply (φ : G X →* G Y) (F : G Y →* Multiplicative ℝ) (x : X) :
     act (rep φ) (fun y ↦ (F (gen y)).toAdd) x = (F (φ (gen x))).toAdd := by
-  unfold act rep
-  rw [← eval, (SeparationQuotient.surjective_mk (φ (gen x))).choose_spec]
+  exact (eval F (φ (gen x))).symm
 
 private theorem rep_good (φ : G X →* G Y) (hc : Continuous φ) : Good (rep φ) := by
   intro f hf
@@ -1567,7 +1523,7 @@ private theorem rep_good (φ : G X →* G Y) (hc : Continuous φ) : Good (rep φ
     rw [← funext he]
     exact funext (rep_apply φ F)
   rw [e]
-  exact continuous_toAdd.comp (hF.comp (hc.comp gen_cont))
+  exact continuous_toAdd.comp (hF.comp (hc.comp FreeTopGroup.continuous_ι))
 
 private theorem rows [T35Space X] [T35Space Y] (h : AreMEquivalent X Y) :
     ∃ (a : X → Y →₀ ℤ) (b : Y → X →₀ ℤ), Good a ∧ Good b ∧
@@ -2657,20 +2613,17 @@ end _Consolidated_023
 section _Consolidated_024
 
 /-!
-# Existence of free topological groups over zero-dimensional spaces
+# Existence of free topological groups over Tychonoff spaces
 
-For a zero-dimensional `T₀` space `X`, the Markov free topological group `FreeTopGroup X` and the
-Markov free abelian topological group `FreeAbelianTopGroup X` satisfy the universal properties
-`IsMarkovFreeTopGroup` and `IsFreeAbelianTopGroup` of the open-problem definitions: they are
-Hausdorff topological groups, the generator map is a topological embedding, and every continuous
-map from `X` to a Hausdorff (commutative) topological group extends uniquely to a continuous
-homomorphism.
-
-The Hausdorff hypothesis on the target in those universal properties is not needed for the
-existence of the extension; it is simply not used.
+Both Markov groups on a Tychonoff space satisfy the universal properties in the
+open-problem definitions. The corresponding library theorems also show that
+the generator images are closed and allow arbitrary target topological groups
+in the respective categories.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 Lucas Wiman (lucaswiman).
+The bridges were extended by Codex (OpenAI's AI model) working under the direction
+of David R. MacIver.
 -/
 
 @[expose] public section
@@ -2679,40 +2632,33 @@ namespace TopologyByExample
 
 open TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
 
-variable {X : Type} [TopologicalSpace X] [ZeroDimensionalSpace X] [T0Space X]
+variable {X : Type} [TopologicalSpace X]
 
-/-- A zero-dimensional `T₀` space is totally separated. -/
-theorem totallySeparatedSpace_of_zeroDimensional : TotallySeparatedSpace X := inferInstance
+/-- A zero-dimensional T₀ space is totally separated. -/
+theorem totallySeparatedSpace_of_zeroDimensional [ZeroDimensionalSpace X] [T0Space X] :
+    TotallySeparatedSpace X := inferInstance
 
-/-- The Markov free topological group of a zero-dimensional `T₀` space has the universal property
-of the Markov free topological group. -/
+variable [T35Space X]
+
+/-- The Markov free topological group of a Tychonoff space has the universal property. -/
 theorem FreeTopGroup.isMarkovFreeTopGroup :
     IsMarkovFreeTopGroup X (FreeTopGroup X) FreeTopGroup.ι := by
-  refine ⟨inferInstance, inferInstance, FreeTopGroup.isEmbedding_ι, ?_⟩
-  intro H _ _ hH _ f hf
-  let _ := hH
-  refine ⟨FreeTopGroup.lift f, ⟨FreeTopGroup.continuous_lift hf, FreeTopGroup.lift_ι f⟩, ?_⟩
-  exact fun ψ hψ => FreeTopGroup.hom_ext fun x => (hψ.2 x).trans (FreeTopGroup.lift_ι f x).symm
+  obtain ⟨hg, ht, hi, hl⟩ := FreeTopGroup.markov.{0, 0} (X := X)
+  exact ⟨hg, ht, hi.isEmbedding, fun H _ _ hH _ ↦ @hl H _ _ hH⟩
 
-/-- The Markov free abelian topological group of a zero-dimensional `T₀` space has the universal
-property of the Markov free abelian topological group. -/
+/-- The Markov free abelian group of a Tychonoff space has the universal property. -/
 theorem FreeAbelianTopGroup.isFreeAbelianTopGroup :
     IsFreeAbelianTopGroup X (FreeAbelianTopGroup X) FreeAbelianTopGroup.ι := by
-  refine ⟨inferInstance, inferInstance, FreeAbelianTopGroup.isEmbedding_ι, ?_⟩
-  intro H _ _ hH _ f hf
-  let _ := hH
-  refine ⟨FreeAbelianTopGroup.lift f,
-    ⟨FreeAbelianTopGroup.continuous_lift hf, FreeAbelianTopGroup.lift_ι f⟩, ?_⟩
-  exact fun ψ hψ => FreeAbelianTopGroup.hom_ext fun x =>
-    (hψ.2 x).trans (FreeAbelianTopGroup.lift_ι f x).symm
+  obtain ⟨hg, ht, hi, hl⟩ := FreeAbelianTopGroup.markov.{0, 0} (X := X)
+  exact ⟨hg, ht, hi.isEmbedding, fun H _ _ hH _ ↦ @hl H _ _ hH⟩
 
-/-- Every zero-dimensional `T₀` space has a Markov free topological group. -/
+/-- Every Tychonoff space has a Markov free topological group. -/
 theorem exists_isMarkovFreeTopGroup :
     ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (ι : X → G),
       IsMarkovFreeTopGroup X G ι :=
   ⟨FreeTopGroup X, _, _, _, FreeTopGroup.isMarkovFreeTopGroup⟩
 
-/-- Every zero-dimensional `T₀` space has a Markov free abelian topological group. -/
+/-- Every Tychonoff space has a Markov free abelian topological group. -/
 theorem exists_isFreeAbelianTopGroup :
     ∃ (G : Type) (_ : CommGroup G) (_ : TopologicalSpace G) (ι : X → G),
       IsFreeAbelianTopGroup X G ι :=
@@ -2960,22 +2906,8 @@ def wordSubmonoid (X : Type) [Nonempty X] :
 omit [TopologicalSpace X] [Nonempty X] in
 /-- The generators generate `A(X)` as a group. -/
 theorem closure_range_ι :
-    Subgroup.closure (range (FreeAbelianTopGroup.ι : X → FreeAbelianTopGroup X)) = ⊤ := by
-  refine eq_top_iff.2 fun g _ => ?_
-  suffices h : ∀ f : X →₀ ℤ, (Multiplicative.ofAdd f : FreeAbelianTopGroup X) ∈
-      Subgroup.closure (range FreeAbelianTopGroup.ι) from h (Multiplicative.toAdd g)
-  intro f
-  induction f using Finsupp.induction_linear with
-  | zero => exact Subgroup.one_mem _
-  | add f₁ f₂ h₁ h₂ => exact Subgroup.mul_mem _ h₁ h₂
-  | single x n =>
-    have hs : (Multiplicative.ofAdd (Finsupp.single x n) : FreeAbelianTopGroup X) =
-        FreeAbelianTopGroup.ι x ^ n := by
-      change Multiplicative.ofAdd (Finsupp.single x n) =
-        Multiplicative.ofAdd (Finsupp.single x (1 : ℤ)) ^ n
-      rw [← ofAdd_zsmul, Finsupp.smul_single, smul_eq_mul, mul_one]
-    rw [hs]
-    exact Subgroup.zpow_mem _ (Subgroup.subset_closure (mem_range_self x)) n
+    Subgroup.closure (range (FreeAbelianTopGroup.ι : X → FreeAbelianTopGroup X)) = ⊤ :=
+  FreeAbelianTopGroup.closure_range_ι
 
 omit [TopologicalSpace X] in
 /-- Every element of `A(X)` is a signed word. -/

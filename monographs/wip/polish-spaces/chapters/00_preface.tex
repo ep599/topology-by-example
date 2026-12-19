@@ -11,9 +11,9 @@ distinctions survive in connectedness, homotopy, local compactness, homogeneity,
 structure, linear orderability, and dimension theory, and several of their intersections push
 directly up against long-standing open problems in $\ZFC$.
 
-This work-in-progress monograph develops a systematic, Lean~4-verified classification of thirty-one
+This work-in-progress monograph develops a classification based on Lean~4 proofs of thirty-one
 properties of Polish spaces. It serves as an unnumbered companion to Volume~1
-(\emph{Separation, Connectedness, and Covering}) and to the work-in-progress monograph on
+(\emph{Separation, Connectedness, and Covering}) and to Volume~2 on
 \emph{Compact Hausdorff Spaces}. Whereas the compact Hausdorff study explores a universe in which
 non-metrizable cardinal invariants and set-theoretic independence ($\CH$, $\Diam$, $\ST$,
 $\mathfrak{b}$, $\mathfrak{s}$) dominate, the Polish study stays strictly inside the separable
@@ -30,10 +30,9 @@ $119$ witnesses)---and from the initial Version~0.1.0 seed baseline ($13{,}566$ 
 witnesses)---to a deep structural classification closing the entire zero-dimensional sector and
 populating every dimension stratum:
 \begin{itemize}
-  \item \textbf{Exclusion theory ($13{,}566 \to \PolishCandCount$ candidates):} the canonical
-    Lean~4 implication library eliminates $10{,}639$ candidates ($78.4\%$ reduction from
-    Version~0.1.0), restricting $2^{31} = 2{,}147{,}483{,}648$ assignments to \PolishCandCount\
-    candidate profiles. The results include the
+  \item \textbf{Exclusion theory ($13{,}566 \to \PolishCandCount$ candidates):} the
+    implication library reduces the original cover to \PolishCandCount\
+    profiles among the $2^{31}$ possible assignments. The results include the
     complete closure of the discrete ($4/4$), scattered ($7/7$), zero-dimensional ($20/20$),
     linearly orderable ($41/41$), and real-embeddable ($52/52$) strata, rigid zero-dimensional discreteness, real-line orderability refinements, the sharp
     non-compact locally compact locally connected fixed-point obstruction, Whyburn's cut-point
@@ -57,7 +56,8 @@ populating every dimension stratum:
 \end{itemize}
 \end{summarybox}
 
-Every implication theorem, base-space evaluation, witness construction, and candidate cover bound
-presented as verified in this monograph is machine-checked in Lean~4 against a pinned snapshot of
-Mathlib. External literature results and open problems discussed in \Cref{chap:frontier} are
+Lean~4 checks the individual mathematical claims against a pinned version of
+Mathlib. Projecting the resulting implications onto the study properties
+gives the candidate cover. Replaying the constructions with the same rules
+checks the witness profiles. External literature results and open problems discussed in \Cref{chap:frontier} are
 marked explicitly as unformalised background rather than Lean-verified claims.

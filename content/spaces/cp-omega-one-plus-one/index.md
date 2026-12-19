@@ -22,3 +22,8 @@ Every subspace of $C_p([0, \omega_1])$ is $\sigma$-metacompact, and the space it
 metacompact. The indicator functions of the initial segments $[0, \alpha]$, $\alpha < \omega_1$,
 form an uncountable closed discrete set, so the space is not Lindelöf; the same functions show
 that it is not realcompact.
+
+The domain is uncountable, so this function space
+[fails to be first countable](../../theorems/pointwise-function-space-first-countable-domain.md).
+[Restriction to the countable ordinals](../cp-omega-one/results/restriction.md)
+is a continuous linear bijection with discontinuous inverse.

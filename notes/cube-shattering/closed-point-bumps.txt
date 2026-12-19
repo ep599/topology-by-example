@@ -1,0 +1,8 @@
+core-compact-pseudonormal-pseudocompact-limit-point
+weakly-locally-compact-pseudonormal-pseudocompact-limit-point
+strongly-choquet-subparacompact-pseudoradial-injective-paths
+well-filtered-subparacompact-pseudoradial-injective-paths
+second-category-hereditarily-lindelof-k1-compact-neighbourhood
+second-category-hereditarily-lindelof-pseudoradial-compact-neighbourhood
+second-category-aleph-one-k1-compact-neighbourhood
+second-category-aleph-one-pseudoradial-compact-neighbourhood

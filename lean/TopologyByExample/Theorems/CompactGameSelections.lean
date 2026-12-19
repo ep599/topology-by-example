@@ -100,36 +100,37 @@ theorem escaping_selection (hm : Wins .compact .fin .history X) (B : ℕ → Set
     simp [play, i, hj, a, min_eq_left (hφ.monotone hj.le)]
   exact ha (φ m) i a (mem_sUnion.mpr ⟨V, eq ▸ hm, hkv (hmem m)⟩)
 
-private theorem cluster_escaping [Nonempty X] [CountablePiCharacter X]
+open Sapirovskii
+
+private theorem cluster_escaping_at
+    (h : ∃ p : X, ∃ B : Set (Set X), IsLocalPiBase p B ∧ B.Countable)
     (hm : Wins .compact .fin .history X) (hb : CompactBounds X)
     (hn : NowhereLocallyCompactSpace X) :
     ∃ (f : ℕ → X) (p : X), MapClusterPt p atTop f ∧
       ∀ K : Set X, IsCompact K → ∀ᶠ n in atTop, f n ∉ K := by
-  obtain ⟨p⟩ := ‹Nonempty X›
-  obtain ⟨B, hb'⟩ := PiBounds.local_family p
+  obtain ⟨p, B, hp, hc⟩ := h
+  obtain ⟨U, hu, -⟩ := hp.2 univ isOpen_univ (mem_univ p)
+  obtain ⟨B, rfl⟩ := hc.exists_eq_range ⟨U, hu⟩
   have h (n : ℕ) : ¬ WayBelowOpen (B n) univ := by
     intro hw
     obtain ⟨K, hk, hs⟩ := hb _ hw
-    obtain ⟨ho, hne⟩ := hb'.1 _ (mem_range_self n)
+    obtain ⟨ho, hne⟩ := hp.1 _ (mem_range_self n)
     exact (hne.mono (interior_maximal hs ho)).ne_empty (hn.out _ hk)
   obtain ⟨f, hf, he⟩ := escaping_selection hm (fun n ↦ B n.unpair.1) fun _ ↦ h _
   refine ⟨f, p, mapClusterPt_iff_frequently.mpr ?_, he⟩
   intro U hu
-  obtain ⟨V, hv, ho, hp⟩ := mem_nhds_iff.mp hu
-  obtain ⟨_, ⟨j, rfl⟩, hs⟩ := hb'.2 _ ho hp
+  obtain ⟨V, hv, ho, hpV⟩ := mem_nhds_iff.mp hu
+  obtain ⟨_, ⟨j, rfl⟩, hs⟩ := hp.2 _ ho hpV
   refine frequently_atTop.mpr fun n ↦ ⟨Nat.pair j n, Nat.right_le_pair _ _, hv (hs ?_)⟩
   simpa using hf (Nat.pair j n)
 
-variable [CountablePiCharacter X]
-
-/-- A nonempty pseudoradial space with countable π-character and both
-k-cover properties has a point with a compact neighbourhood. -/
-theorem not_nowhere_of_pseudoradial [RadialMore.Pseudo X] (hne : ¬ IsEmpty X)
+/-- A single countable local π-base is enough for the pseudoradial argument. -/
+theorem not_nowhere_of_piBase_pseudoradial [RadialMore.Pseudo X]
+    (h : ∃ p : X, ∃ B : Set (Set X), IsLocalPiBase p B ∧ B.Countable)
     (hm : Wins .compact .fin .history X) (hr : Wins .compact .one .sequence X) :
     ¬ NowhereLocallyCompactSpace X := by
   intro hn
-  have : Nonempty X := not_isEmpty_iff.mp hne
-  obtain ⟨f, p, hc, he⟩ := cluster_escaping hm (CompactBounds.of_pseudoradial hm hr) hn
+  obtain ⟨f, p, hc, he⟩ := cluster_escaping_at h hm (CompactBounds.of_pseudoradial hm hr) hn
   obtain ⟨x, -, φ, hφ, ht⟩ := RadialMore.Pseudo.subsequence_in_open isOpen_univ
     (mem_univ p) hc
   obtain ⟨n, h⟩ := (hφ.tendsto_atTop.eventually (he _ ht.isCompact_insert_range)).exists
@@ -137,14 +138,13 @@ theorem not_nowhere_of_pseudoradial [RadialMore.Pseudo X] (hne : ¬ IsEmpty X)
 
 open SatE
 
-/-- A nonempty compactly coherent space with countable π-character and both
-k-cover properties has a point with a compact neighbourhood. -/
-theorem not_nowhere_of_kOne [CompactlyCoherentSpace X] (hne : ¬ IsEmpty X)
+/-- A single countable local π-base is enough for the compactly coherent argument. -/
+theorem not_nowhere_of_piBase_kOne [CompactlyCoherentSpace X]
+    (h : ∃ p : X, ∃ B : Set (Set X), IsLocalPiBase p B ∧ B.Countable)
     (hm : Wins .compact .fin .history X) (hr : Wins .compact .one .sequence X) :
     ¬ NowhereLocallyCompactSpace X := by
   intro hn
-  have : Nonempty X := not_isEmpty_iff.mp hne
-  obtain ⟨f, p, hc, he⟩ := cluster_escaping hm (CompactBounds.of_kOne hm hr) hn
+  obtain ⟨f, p, hc, he⟩ := cluster_escaping_at h hm (CompactBounds.of_kOne hm hr) hn
   obtain ⟨m, hm⟩ := eventually_atTop.mp (he _ (IsCompact.saturation (isCompact_singleton (x := p))))
   let D := ⋃ i ∈ {i | m ≤ i}, closure ({f i} : Set X)
   have hd : IsClosed D := by
@@ -173,5 +173,23 @@ theorem not_nowhere_of_kOne [CompactlyCoherentSpace X] (hne : ¬ IsEmpty X)
   obtain ⟨i, hi, h⟩ := ((mapClusterPt_iff_frequently.mp hc _
     (hd.isOpen_compl.mem_nhds hp)).and_eventually (eventually_ge_atTop m)).exists
   exact hi (mem_iUnion₂.mpr ⟨i, h, subset_closure rfl⟩)
+
+variable [CountablePiCharacter X]
+
+/-- A nonempty pseudoradial space with countable π-character and both
+k-cover properties has a point with a compact neighbourhood. -/
+theorem not_nowhere_of_pseudoradial [RadialMore.Pseudo X] (hne : ¬ IsEmpty X)
+    (hm : Wins .compact .fin .history X) (hr : Wins .compact .one .sequence X) :
+    ¬ NowhereLocallyCompactSpace X :=
+  not_nowhere_of_piBase_pseudoradial
+    ⟨(not_isEmpty_iff.mp hne).some, CountablePiCharacter.out _⟩ hm hr
+
+/-- A nonempty compactly coherent space with countable π-character and both
+k-cover properties has a point with a compact neighbourhood. -/
+theorem not_nowhere_of_kOne [CompactlyCoherentSpace X] (hne : ¬ IsEmpty X)
+    (hm : Wins .compact .fin .history X) (hr : Wins .compact .one .sequence X) :
+    ¬ NowhereLocallyCompactSpace X :=
+  not_nowhere_of_piBase_kOne
+    ⟨(not_isEmpty_iff.mp hne).some, CountablePiCharacter.out _⟩ hm hr
 
 end TopologyByExample.CoverGames

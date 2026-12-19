@@ -21,6 +21,6 @@ $f(\alpha)$ at each of finitely many ordinals $\alpha$.
 
 Every function in this space has a unique continuous extension to
 $[0,\omega_1]$. Adding the evaluation at $\omega_1$ changes the topology.
-[Restriction is a continuous bijection between two nonhomeomorphic spaces](results/restriction.md).
+[Restriction is a continuous linear bijection with discontinuous inverse](results/restriction.md).
 The space on the closed interval has countable tightness, whereas
 $C_p(\omega_1)$ [has uncountable tightness](results/restriction.md).

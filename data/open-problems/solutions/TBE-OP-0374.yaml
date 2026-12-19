@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0374
+resolution: literature_resolution
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AnalyticOrbitDichotomy.disproved
+points: 180
+notes: >-
+  Formalizes the counterexample recorded in the catalogue following Lucas
+  Wiman's issue #46. Collapse an analytic non-Borel subset of Cantor space
+  to one class. The Borelness of individual Polish group orbits precludes
+  reduction to an orbit relation. The Baire category argument with initial
+  bit flips rules out a reduction of E₁ to the collapsed relation. This
+  refutes the unrestricted analytic statement in the catalogue. The scope
+  of Solecki's printed Question 2.22(b) has not been verified.

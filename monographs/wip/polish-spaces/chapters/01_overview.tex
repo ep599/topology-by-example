@@ -4,7 +4,7 @@
 \section{Ambient Hypotheses and Collapses from General Topology}
 
 A topological space $X$ is \emph{Polish} if it is separable and completely metrizable
-\cite{kechris-1995,engelking}. In the canonical Lean~4 study certificate, this ambient condition is
+\cite{kechris-1995,engelking}. In this study the ambient condition is
 enforced as the conjunction $\mathrm{CMet} \land \mathrm{Sep}$ on every space $X$ in the
 classification.
 
@@ -53,10 +53,9 @@ invariants, yielding thirty-one properties organised into five groups:
 \section{Current Status of the Classification}
 
 \Cref{tab:polish-status} and \Cref{tab:polish-property-coverage} summarise the machine-checked
-state of the classification in Version~\MonographVersion. From $2^{31} = 2{,}147{,}483{,}648$
-combinatorial assignments, the canonical $\ZFC$ implication library eliminates $99.99986\%$ of the
-cube, leaving a tight cover of \PolishCandCount\ candidate profiles. Of these, \PolishZfcCount\
-are realised by Lean-verified $\ZFC$ constructions, and \PolishUnresCount\ remain unresolved.
+state of the classification in Version~\MonographVersion. Of the $2^{31}$ assignments,
+\PolishCandCount\ remain after applying the known implications. Of these, \PolishZfcCount\
+are realised by replaying constructions in $\ZFC$, and \PolishUnresCount\ remain unresolved.
 
 \input{generated/summary_tables}
 
@@ -82,18 +81,15 @@ Three structural features stand out immediately from these tables:
     All $52$ profiles embeddable in the real line have witnesses in $\ZFC$.
     They include all $41$ linearly orderable profiles, all $20$ zero-dimensional
     profiles, all $7$ scattered profiles and all $4$ discrete profiles.
-  \item \textbf{Complete population of all six dimension strata.} Beyond $\dim{\le}1$, the four
-    higher-dimensional strata ($\mathrm{FD} \land \dim > 1$, $\mathrm{CD} \land \neg\mathrm{FD}$,
-    $\mathrm{WID} \land \neg\mathrm{CD}$, and $\neg\mathrm{WID}$) each carry an identical count
-    of $545$ candidates (reflecting the uniformity of higher-dimensional implications), and for
-    the first time all six dimension strata are populated by Lean-verified $\ZFC$ witnesses:
-    $20$, $96$, $34$, $14$, $4$ (via Pol's compactum), and $62$ respectively.
-  \item \textbf{Concentration of unresolved candidates.} Among the six symmetry strata, only
-    Kuperberg's $\mathrm{Hom} \land \neg\mathrm{BiH}$ stratum ($430$ candidates) still lacks a
-    formalised witness. Together with $\mathrm{WID} \land \neg\mathrm{CD}$ ($541$ unresolved),
-    $\mathrm{BiH} \land \neg\mathrm{Grp}$ ($463$ unresolved, now populated by $S^2$, $\R P^2$,
-    and $[0,1]^{\N}$), nontrivial $\mathrm{Rig}$ ($732$ unresolved, now populated by $10$
-    witnesses), and non-zero-dimensional $\mathrm{NLC}$ spaces ($1{,}109$ unresolved), these
-    sectors account for the bulk of the remaining \PolishUnresCount\ unresolved profiles
-    (\Cref{chap:frontier}).
+  \item \textbf{Dimension.}
+    All six strata contain witnesses. In particular, Pol's compactum
+    illustrates weak infinite dimensionality without countable dimension.
+    The two intermediate infinite-dimensional strata have fewer candidates
+    than the strongly infinite-dimensional stratum. A compact Polish group
+    of infinite dimension must contain a closed Hilbert cube, ruling it
+    out of both intermediate strata.
+  \item \textbf{Symmetry.}
+    Among the six symmetry strata only the homogeneous spaces that are
+    not bihomogeneous still lack a formalised witness. Kuperberg's
+    continuum is discussed in \Cref{chap:frontier}.
 \end{itemize}

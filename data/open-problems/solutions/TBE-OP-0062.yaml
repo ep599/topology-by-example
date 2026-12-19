@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0062
+resolution: literature_resolution
+side: consistent
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RealBoxScale.normal
+forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+points: 270
+notes: >-
+  The real box product is normal under 𝔟 = 𝔡 by paracompactness and Hausdorffness.
+  The proof uses a dominating scale to obtain nested clopen partitions.
+  M. E. Rudin reports the result for locally compact metric factors in
+  Some Conjectures, Open Problems in Topology (1990), §VII, p. 191.
+  The certified hypothesis 𝔡 = ℵ₁ implies 𝔟 = 𝔡 and holds also in the random
+  real model with 𝔠 = ℵ₂. The ZFC normality question remains open.

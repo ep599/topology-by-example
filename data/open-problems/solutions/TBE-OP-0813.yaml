@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0813
+resolution: equivalent
+equivalent_to: TBE-OP-0577
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScheepersWqn.wqn_iff_selection
+notes: >-
+  Formalizes the Fremlin–Scheepers characterization of wQN and Scheepers's
+  implication from S₁(Γ,Γ), as recorded in Bukovský and Šupina, Modifications of
+  sequence selection principles, Topology Appl. 160 (2013), Theorem 1 and the
+  discussion after Theorem 2. Finite maxima of truncated functions encode rows.
+  Removing a growing finite block from each row converts the family formulation
+  of selection at zero to its sequence formulation.

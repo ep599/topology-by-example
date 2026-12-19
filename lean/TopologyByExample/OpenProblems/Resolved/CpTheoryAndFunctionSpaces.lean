@@ -13,6 +13,8 @@ public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
 import TopologyByExample.Spaces.SequentialFan
+import TopologyByExample.Theorems.CpCountability
+import TopologyByExample.Theorems.TinyBundle011
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CpTheoryAndFunctionSpaces`
@@ -855,38 +857,29 @@ private lemma not_corsonCompactSpace_KSpace : ¬ CorsonCompactSpace KSpace := by
 
 /-! ### 4. Sokolov's class `InSokolovClass` and preservation under `CpSpace` -/
 
-private def HasCountableNetwork (X : Type) [TopologicalSpace X] : Prop :=
-  ∃ 𝒩 : Set (Set X), 𝒩.Countable ∧
-    ∀ U : Set X, IsOpen U → ∀ x ∈ U, ∃ B ∈ 𝒩, x ∈ B ∧ B ⊆ U
-
-private lemma hasCountableNetwork_of_countable (X : Type) [TopologicalSpace X] [Countable X] :
-    HasCountableNetwork X := by
-  refine ⟨range (fun x : X => ({x} : Set X)), countable_range _, fun U _ x hx => ?_⟩
-  exact ⟨{x}, ⟨x, rfl⟩, rfl, singleton_subset_iff.mpr hx⟩
-
 private lemma hasCountableNetwork_of_continuous_surj {X Y : Type}
     [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
-    (hf : Continuous f) (hsurj : Function.Surjective f) (hX : HasCountableNetwork X) :
-    HasCountableNetwork Y := by
-  rcases hX with ⟨𝒩, h𝒩_cnt, h𝒩⟩
-  refine ⟨(fun B => f '' B) '' 𝒩, h𝒩_cnt.image _, fun U hU y hy => ?_⟩
+    (hf : Continuous f) (hsurj : Function.Surjective f) (hX : CountableNetwork X) :
+    CountableNetwork Y := by
+  rcases hX.out with ⟨𝒩, h𝒩_cnt, h𝒩⟩
+  refine ⟨(fun B => f '' B) '' 𝒩, h𝒩_cnt.image _, fun y U hU hy => ?_⟩
   rcases hsurj y with ⟨x, rfl⟩
-  rcases h𝒩 (f ⁻¹' U) (hU.preimage hf) x hy with ⟨B, hB𝒩, hxB, hBU⟩
+  rcases h𝒩 x (f ⁻¹' U) (hU.preimage hf) hy with ⟨B, hB𝒩, hxB, hBU⟩
   exact ⟨f '' B, ⟨B, hB𝒩, rfl⟩, ⟨x, hxB, rfl⟩, image_subset_iff.mpr hBU⟩
 
 private lemma hasCountableNetwork_pi_fin {X : Type} [TopologicalSpace X]
-    (hX : HasCountableNetwork X) (m : ℕ) : HasCountableNetwork (Fin m → X) := by
-  rcases hX with ⟨𝒩, h𝒩_cnt, h𝒩⟩
+    (hX : CountableNetwork X) (m : ℕ) : CountableNetwork (Fin m → X) := by
+  rcases hX.out with ⟨𝒩, h𝒩_cnt, h𝒩⟩
   have : Countable 𝒩 := h𝒩_cnt.to_subtype
   let mkSet : (Fin m → 𝒩) → Set (Fin m → X) := fun B => {x | ∀ i, x i ∈ (B i).val}
-  refine ⟨range mkSet, countable_range mkSet, fun U hU x hx => ?_⟩
+  refine ⟨range mkSet, countable_range mkSet, fun x U hU hx => ?_⟩
   rcases isOpen_pi_iff.mp hU x hx with ⟨I, t, ht, hsub⟩
   have hpick : ∀ i : Fin m, ∃ B : 𝒩, x i ∈ B.val ∧ (i ∈ I → B.val ⊆ t i) := by
     intro i
     by_cases hi : i ∈ I
-    · rcases h𝒩 (t i) (ht i hi).1 (x i) (ht i hi).2 with ⟨B, hB𝒩, hxiB, hBV⟩
+    · rcases h𝒩 (x i) (t i) (ht i hi).1 (ht i hi).2 with ⟨B, hB𝒩, hxiB, hBV⟩
       exact ⟨⟨B, hB𝒩⟩, hxiB, fun _ => hBV⟩
-    · rcases h𝒩 univ isOpen_univ (x i) trivial with ⟨B, hB𝒩, hxiB, _⟩
+    · rcases h𝒩 (x i) univ isOpen_univ trivial with ⟨B, hB𝒩, hxiB, _⟩
       exact ⟨⟨B, hB𝒩⟩, hxiB, fun h => False.elim (hi h)⟩
   choose B hB1 hB2 using hpick
   refine ⟨mkSet B, ⟨B, rfl⟩, hB1, fun y hy => hsub ?_⟩
@@ -894,68 +887,14 @@ private lemma hasCountableNetwork_pi_fin {X : Type} [TopologicalSpace X]
   exact hB2 i hi (hy i)
 
 private lemma hasCountableNetwork_cpSpace {X : Type} [TopologicalSpace X]
-    (hX : HasCountableNetwork X) : HasCountableNetwork (CpSpace X) := by
-  classical
-  rcases hX with ⟨𝒩, h𝒩_cnt, h𝒩⟩
-  have : Countable 𝒩 := h𝒩_cnt.to_subtype
-  let mkSet : Finset (𝒩 × (ℚ × ℚ)) → Set (CpSpace X) := fun L =>
-    {f : CpSpace X | ∀ p ∈ L, f.val '' p.1.val ⊆ Ioo (p.2.1 : ℝ) (p.2.2 : ℝ)}
-  refine ⟨range mkSet, countable_range mkSet, fun U hU f hf => ?_⟩
-  rcases isOpen_induced_iff.mp hU with ⟨W, hWopen, hWU⟩
-  have hfW : f.val ∈ W := by rw [← hWU] at hf; exact hf
-  rcases isOpen_pi_iff.mp hWopen f.val hfW with ⟨S, t, ht, hsub⟩
-  have hpick : ∀ x ∈ S, ∃ p : 𝒩 × (ℚ × ℚ),
-      x ∈ p.1.val ∧ f.val '' p.1.val ⊆ Ioo (p.2.1 : ℝ) (p.2.2 : ℝ) ∧
-        Ioo (p.2.1 : ℝ) (p.2.2 : ℝ) ⊆ t x := by
-    intro x hxS
-    rcases Metric.isOpen_iff.mp (ht x hxS).1 (f.val x) (ht x hxS).2 with ⟨ε, hε, hball⟩
-    rcases exists_rat_btwn (sub_lt_self (f.val x) hε) with ⟨q₁, hq₁_lo, hq₁_hi⟩
-    rcases exists_rat_btwn (lt_add_of_pos_right (f.val x) hε) with ⟨q₂, hq₂_lo, hq₂_hi⟩
-    have hIoo_sub : Ioo (q₁ : ℝ) (q₂ : ℝ) ⊆ t x := fun r ⟨hr1, hr2⟩ => by
-      apply hball
-      rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-      constructor <;> linarith
-    have hpre_open : IsOpen (f.val ⁻¹' Ioo (q₁ : ℝ) (q₂ : ℝ)) :=
-      isOpen_Ioo.preimage f.property
-    rcases h𝒩 _ hpre_open x ⟨hq₁_hi, hq₂_lo⟩ with ⟨B, hB𝒩, hxB, hBsub⟩
-    exact ⟨(⟨B, hB𝒩⟩, (q₁, q₂)), hxB, image_subset_iff.mpr hBsub, hIoo_sub⟩
-  let pickPair : X → 𝒩 × (ℚ × ℚ) := fun x =>
-    if hx : x ∈ S then Classical.choose (hpick x hx)
-    else (⟨Classical.choose (h𝒩 univ isOpen_univ x trivial),
-      (Classical.choose_spec (h𝒩 univ isOpen_univ x trivial)).1⟩, (0, 0))
-  let L : Finset (𝒩 × (ℚ × ℚ)) := S.image pickPair
-  refine ⟨mkSet L, ⟨L, rfl⟩, ?_, ?_⟩
-  · intro p hp
-    rcases Finset.mem_image.mp hp with ⟨x, hxS, rfl⟩
-    simp only [pickPair, hxS, ↓reduceDIte]
-    exact (Classical.choose_spec (hpick x hxS)).2.1
-  · intro g hg
-    rw [← hWU]
-    apply hsub
-    intro x hxS
-    have hxS' : x ∈ S := Finset.mem_coe.mp hxS
-    have hpL : pickPair x ∈ L := Finset.mem_image.mpr ⟨x, hxS', rfl⟩
-    have hspec := Classical.choose_spec (hpick x hxS')
-    have hge := hg (pickPair x) hpL
-    simp only [pickPair, hxS', ↓reduceDIte] at hge
-    exact hspec.2.2 (hge ⟨x, hspec.1, rfl⟩)
+    (hX : CountableNetwork X) : CountableNetwork (CpSpace X) :=
+  (CountableNetwork.invariant PointwiseFunctionSpace.homeomorphSubtype).mp
+    (PointwiseFunctionSpace.countableNetwork hX inferInstance)
 
 private lemma isLindelof_of_hasCountableNetwork {X : Type} [TopologicalSpace X]
-    (hX : HasCountableNetwork X) : LindelofSpace X := by
-  refine ⟨isLindelof_iff_countable_subcover.mpr ?_⟩
-  intro ι U hU hcov
-  rcases hX with ⟨𝒩, h𝒩_cnt, h𝒩⟩
-  let 𝒩₀ : Set (Set X) := {B ∈ 𝒩 | ∃ i : ι, B ⊆ U i}
-  have h𝒩₀_cnt : 𝒩₀.Countable := h𝒩_cnt.mono fun _ h => h.1
-  let pickIdx : 𝒩₀ → ι := fun B => Classical.choose B.property.2
-  have hpickIdx : ∀ B : 𝒩₀, B.val ⊆ U (pickIdx B) := fun B =>
-    Classical.choose_spec B.property.2
-  have : Countable 𝒩₀ := h𝒩₀_cnt.to_subtype
-  refine ⟨range pickIdx, countable_range pickIdx, fun x _ => ?_⟩
-  rcases mem_iUnion.mp (hcov (mem_univ x)) with ⟨i₀, hi₀⟩
-  rcases h𝒩 (U i₀) (hU i₀) x hi₀ with ⟨B, hB𝒩, hxB, hBU⟩
-  have hB0 : B ∈ 𝒩₀ := ⟨hB𝒩, i₀, hBU⟩
-  exact mem_iUnion₂.mpr ⟨pickIdx ⟨B, hB0⟩, ⟨⟨B, hB0⟩, rfl⟩, hpickIdx ⟨B, hB0⟩ hxB⟩
+    (hX : CountableNetwork X) : LindelofSpace X := by
+  have : HereditarilyLindelofSpace X := CountableNetwork.hereditarilyLindelof
+  infer_instance
 
 private lemma lindelofSpace_of_continuous_surj {X Y : Type}
     [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
@@ -1003,7 +942,7 @@ private structure InSokolovClass (X : Type) [TopologicalSpace X] : Prop where
   exists_retraction : ∀ (d : ℕ → ℕ) (F : ∀ n : ℕ, Set (Fin (d n) → X)),
     (∀ n, IsClosed (F n)) →
     ∃ r : X → X, Continuous r ∧ (∀ x, r (r x) = r x) ∧
-      HasCountableNetwork (range r) ∧
+      CountableNetwork (range r) ∧
       ∀ n, ∀ x ∈ F n, (r ∘ x) ∈ F n
 
 private lemma lindelofSpace_of_inSokolovClass {X : Type} [TopologicalSpace X]
@@ -1030,7 +969,7 @@ private lemma inSokolovClass_of_homeomorph {X Y : Type} [TopologicalSpace X] [To
     have hr'_cont : Continuous r' := e.continuous.comp (hr_cont.comp e.symm.continuous)
     have hr'_idem : ∀ y, r' (r' y) = r' y := fun y => by
       simp only [r', e.symm_apply_apply, hr_idem]
-    have hr'_net : HasCountableNetwork (range r') := by
+    have hr'_net : CountableNetwork (range r') := by
       let φ : range r → range r' := fun z =>
         ⟨e z.val, by
           rcases z.property with ⟨x, hx⟩
@@ -1148,9 +1087,9 @@ private lemma dualRetract_idem {X : Type} [TopologicalSpace X] {r : X → X}
 
 private lemma hasCountableNetwork_range_dualRetract {X : Type} [TopologicalSpace X]
     {r : X → X} (hr : Continuous r) (hidem : ∀ x, r (r x) = r x)
-    (hnet : HasCountableNetwork (range r)) :
-    HasCountableNetwork (range (dualRetract r hr)) := by
-  have hcp_net : HasCountableNetwork (CpSpace (range r)) := hasCountableNetwork_cpSpace hnet
+    (hnet : CountableNetwork (range r)) :
+    CountableNetwork (range (dualRetract r hr)) := by
+  have hcp_net : CountableNetwork (CpSpace (range r)) := hasCountableNetwork_cpSpace hnet
   let Φ : CpSpace (range r) → range (dualRetract r hr) := fun g =>
     ⟨⟨fun x => g.val ⟨r x, ⟨x, rfl⟩⟩, g.property.comp (hr.subtype_mk _)⟩, by
       refine ⟨⟨fun x => g.val ⟨r x, ⟨x, rfl⟩⟩, g.property.comp (hr.subtype_mk _)⟩, ?_⟩
@@ -1259,7 +1198,7 @@ private lemma inSokolovClass_cpSpace {X : Type} [TopologicalSpace X]
   have hret_cp : ∀ (d : ℕ → ℕ) (F : ∀ n : ℕ, Set (Fin (d n) → CpSpace X)),
       (∀ n, IsClosed (F n)) →
       ∃ r : CpSpace X → CpSpace X, Continuous r ∧ (∀ f, r (r f) = r f) ∧
-        HasCountableNetwork (range r) ∧
+        CountableNetwork (range r) ∧
         ∀ n, ∀ f ∈ F n, (r ∘ f) ∈ F n := by
     intro d F hF
     let Idx := Σ (n : ℕ) (k : ℕ), (Fin k → Fin (d n) → ℚ × ℚ)
@@ -1322,9 +1261,9 @@ private lemma inSokolovClass_cpSpace {X : Type} [TopologicalSpace X]
     rcases hX.exists_retraction (fun k => (enum k).1) (fun k => F (enum k))
       (fun _ => isClosed_closure) with ⟨r, hr_cont, hr_idem, hr_net, hr_pres⟩
     let rstar : CpSpace X → CpSpace X := dualRetract r hr_cont
-    have hrstar_net : HasCountableNetwork (range rstar) :=
+    have hrstar_net : CountableNetwork (range rstar) :=
       hasCountableNetwork_range_dualRetract hr_cont hr_idem hr_net
-    have hpow_net : HasCountableNetwork (Fin m → range rstar) :=
+    have hpow_net : CountableNetwork (Fin m → range rstar) :=
       hasCountableNetwork_pi_fin hrstar_net m
     have hpow_lind : LindelofSpace (Fin m → range rstar) :=
       isLindelof_of_hasCountableNetwork hpow_net
@@ -1715,7 +1654,7 @@ private lemma continuous_truncRetract {γ : OmegaOne} (hγ : γ ∉ statA) :
     exact hW.inter hUγ_open
 
 private lemma hasCountableNetwork_range_truncRetract (γ : OmegaOne) :
-    HasCountableNetwork (range (truncRetract γ)) := by
+    CountableNetwork (range (truncRetract γ)) := by
   have hcnt_U : ({y : YSpace | y.val < γ}).Countable := by
     have hinj : Set.InjOn YSpace.val {y : YSpace | y.val < γ} := fun _ _ _ _ h =>
       YSpace.ext_iff.mpr h
@@ -1731,7 +1670,7 @@ private lemma hasCountableNetwork_range_truncRetract (γ : OmegaOne) :
       · exact Or.inr ⟨y, hy, rfl⟩
       · exact Or.inl rfl
   have : Countable (range (truncRetract γ)) := hcnt_rng.to_subtype
-  exact hasCountableNetwork_of_countable _
+  exact CountableNetwork.of_countable
 
 private lemma isClub_truncRetract_preserves {d : ℕ} {F : Set (Fin d → KSpace)}
     (hF : IsClosed F) :

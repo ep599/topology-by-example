@@ -3,8 +3,8 @@ series: Topology by Example
 status: wip
 title: Polish Spaces
 subtitle: A Work-in-Progress Partial Classification of Thirty-One Properties of Polish Spaces
-version: "0.10.0"
-date: "2026-12-18"
+version: "0.12.0"
+date: "2026-12-19"
 slice: polish-spaces
 summary: >-
   An unnumbered work-in-progress monograph classifying thirty-one connectedness,
@@ -15,15 +15,16 @@ summary: >-
   characterizations, the Hurewicz--Tumarkin dimension decomposition, the
   non-compact locally compact locally connected fixed-point obstruction,
   Whyburn's cut-point orderability theorem, Ungar's Effros-based local
-  connectedness and bihomogeneity theorems, recognition of the circle and
+  connectedness theorem, finite stabilisers in countable dense homogeneous spaces,
+  arcs and Hilbert cubes in compact groups, recognition of the circle and
   the line by countable dispersion, and the contraction and fixed-point
   criteria for dendrites---restrict all Polish spaces to
-  2,573 candidate profiles (completely closing the discrete, scattered, zero-dimensional,
+  2,511 candidate profiles (completely closing the discrete, scattered, zero-dimensional,
   linearly orderable and real-embeddable strata), while 516 verified ZFC witnesses---including
   Milnor's hairy-ball proof on S^2 and RP^2, Keller's homogeneity of the
   Hilbert cube, Bing's homogeneity of the pseudo-arc, Rubin--Schori--Walsh
   strongly infinite-dimensional totally separated spaces, Pol's weakly
   infinite-dimensional non-countable-dimensional compactum, and dense rigid
-  attachments---populate all six dimension strata and leave 2,057 unresolved
+  attachments---populate all six dimension strata and leave 1,995 unresolved
   candidates organised by descriptive-set-theoretic complexity and classical
   research frontiers.

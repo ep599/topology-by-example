@@ -56,8 +56,15 @@ The properties fall into three groups.
   [finitely many orbits](../properties/finitely-many-orbits.md), and
   [homeomorphism fixed-point property](../properties/homeomorphism-fixed-point-property.md).
 
-The known implications leave **453 candidate combinations**. Examples in ZFC
-realise **188** of them. The other **265** remain undecided here.
+## Homogeneity and homology
+
+A [homogeneous compact CW-complex is a manifold without boundary](../theorems/cw-compact-homogeneous-implies-manifold.md).
+In the nonempty case a cell of maximal dimension supplies one Euclidean chart, and homogeneity
+transports that chart to every point. If there are at least two points,
+[acyclicity is impossible](../theorems/topological-manifold-compact-not-subsingleton-implies-not-acyclic.md).
+Moreover, a [rationally acyclic example with at least two points must have nonzero first integral homology](../theorems/compact-manifold-trivial-first-homology-not-rationally-acyclic.md).
+The [real projective plane](../spaces/real-projective-plane/index.md)
+illustrates this distinction.
 
 ## Covering dimension at most one
 

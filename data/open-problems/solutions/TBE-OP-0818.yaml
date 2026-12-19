@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0818
+resolution: equivalent
+equivalent_to: TBE-OP-0577
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScheepersWqn.irrationals_iff_selection
+notes: >-
+  Diagonal selection at zero on a real subspace yields a dense Gδ in its complement
+  by choosing from rows of bumps on pairwise disjoint open sets within
+  each row. Baire's theorem applied to rational translates gives a translate of
+  the subspace in the irrationals. Transfer both selections by homeomorphism
+  and use the equivalence between family and sequence selection at zero.

@@ -1,8 +1,8 @@
 \chapter{The \texorpdfstring{$\ZFC$}{ZFC} Research Frontier and Descriptive Complexity}
 \label{chap:frontier}
 
-With \PolishCandCount\ candidate profiles and \PolishZfcCount\ Lean-verified
-witnesses in Version~\MonographVersion, \PolishUnresCount\ candidates remain unresolved. Having
+With \PolishCandCount\ candidate profiles and \PolishZfcCount\ verified
+witness profiles in Version~\MonographVersion, \PolishUnresCount\ candidates remain unresolved. Having
 closed the entire discrete ($4/4$), scattered ($7/7$), and zero-dimensional ($20/20$) strata and
 populated all six dimension strata (including both Pol's $\mathrm{WID} \land \neg\mathrm{CD}$ and
 Rubin--Schori--Walsh's $\mathrm{TS} \land \neg\mathrm{WID}$), the remaining unresolved universe
@@ -101,12 +101,9 @@ $\Pi^2_1$ (third-order) &
 
 \section{Remaining External Literature Results Not Yet Formalised}
 
-Following the formalisation of Milnor's hairy-ball theorem, Keller's theorem, Bing's pseudo-arc
-homogeneity, Rubin--Schori--Walsh, Pol's compactum, and Ungar's locally compact $\mathrm{CDH}$
-theorems in Version~\MonographVersion, only three major external $\ZFC$ results remain
-unformalised:
+Two further results bear on the remaining candidates.
 \begin{itemize}
-  \item \textbf{Kuperberg's continuum ($\mathrm{Hom} \land \neg\mathrm{BiH}$, $430$ candidates)
+  \item \textbf{Kuperberg's continuum ($\mathrm{Hom} \land \neg\mathrm{BiH}$)
     \cite{kuperberg-1990,kuperberg-1997}:} This is now the \emph{only} symmetry or dimension
     stratum in Tables~\ref{tab:polish-dim-strata} and \ref{tab:polish-sym-strata} with zero
     formalised $\ZFC$ witnesses. Answering Knaster's 1922 problem, Krystyna Kuperberg constructed
@@ -120,36 +117,26 @@ unformalised:
     Hofmann--Morris structure theorem reducing compact connected groups to inverse limits of
     compact Lie groups and cohomology obstruction), eliminating compact
     $\mathrm{Grp} \land \mathrm{Ctr}$ candidates across all dimensions.
-  \item \textbf{van Mill's locally connected $\mathrm{CDH}$ theorem \cite{mill-2011-cdh}:}
-    Whereas Ungar's theorem (\Cref{thm:exclusions-v3}(3)) completely settles the locally compact
-    case ($\mathrm{C} \land \mathrm{LCmp} \land \mathrm{CDH} \implies \mathrm{LC} \land
-    \mathrm{BiH}$), van Mill \cite{mill-2011-cdh} proved that connected Polish $\mathrm{CDH}$ does
-    \emph{not} imply strong $2$-homogeneity in general without local connectedness (nor without
-    local compactness), while connected \emph{locally connected} Polish $\mathrm{CDH}$ spaces
-    remain strongly $2$-homogeneous (hence bihomogeneous). Formalising van Mill's locally connected
-    case would eliminate the remaining non-locally-compact $\mathrm{C} \land \mathrm{LC} \land
-    \mathrm{CDH} \land \neg\mathrm{BiH}$ profiles.
 \end{itemize}
 
 \section{Sharpened Open Problems in \texorpdfstring{$\ZFC$}{ZFC}}
 
 With $\R P^2$ and Ungar's theorems now verified in Lean~4, five sharpened research frontiers stand
-out in our 31-property grid:
+out in our 31-property grid. The existence questions below concern spaces
+with at least two points.
 
 \begin{enumerate}
-  \item \textbf{Separable Conjecture~5 ($\mathrm{BiC} \land \neg\mathrm{Disp}$, $70$ nondegenerate
-    candidates, $20$ in top triage):} Every known $\ZFC$ example of a nondegenerate biconnected
+  \item \textbf{Separable Conjecture~5 ($\mathrm{BiC} \land \neg\mathrm{Disp}$):} Every known $\ZFC$ example of a nondegenerate biconnected
     Polish space---such as the complete Erd\H{o}s dispersion space---has a dispersion point
     ($\mathrm{BiC} \land \mathrm{Disp}$). Under $\CH$, Miller constructed a planar (separable
     metrizable, not completely metrizable) dispersion-free biconnected space, while the
     repository's Lean-verified $\CH$ amalgam
     (\texttt{Complete\allowbreak{}Metric\allowbreak{}Biconnected}) is completely metrizable and
-    dispersion-free biconnected, yet non-separable. Whether a \emph{Polish} dispersion-free
+    dispersion-free biconnected, yet non-separable. Whether a nondegenerate \emph{Polish} dispersion-free
     biconnected space exists in $\ZFC$ remains open \cite{van-mill-reed-1990-open-problems} and,
     by \Cref{tab:polish-complexity}, sits at third-order complexity $\Pi^2_1$.
   \item \textbf{The Fitzpatrick--Zhou non-locally-compact $\mathrm{CDH}$ problem
-    ($\mathrm{C} \land \neg\mathrm{LCmp} \land \mathrm{CDH} \land \neg\mathrm{LC}$, $175$
-    candidates) \cite{fitzpatrick-zhou-1992,mill-2004-cdh}:} Because Ungar's theorem
+    ($\mathrm{C} \land \neg\mathrm{LCmp} \land \mathrm{CDH} \land \neg\mathrm{LC}$) \cite{fitzpatrick-zhou-1992,mill-2004-cdh}:} Because Ungar's theorem
     (\Cref{thm:exclusions-v3}(3)) eliminates every locally compact instance ($\mathrm{C} \land
     \mathrm{LCmp} \land \mathrm{CDH} \land \neg\mathrm{LC}$ now has $0$ candidates), the
     Fitzpatrick--Zhou problem is pinned purely to the non-locally-compact Polish regime, where
@@ -162,9 +149,9 @@ out in our 31-property grid:
     (in dimension~$2$) and $[0,1]^{\N}$ (in infinite dimension, via \Cref{thm:keller-bing}(1))
     both realise that unconstrained cell! Bing's genuine open problem is therefore the sharpened
     question in \emph{dimension~$1$} ($\mathrm{Cmp} \land \mathrm{LC} \land \mathrm{Hom} \land
-    \mathrm{FPP} \land \dim{\le}1$, $12$ nondegenerate candidates) or for \emph{contractible
+    \mathrm{FPP} \land \dim{\le}1$) or for \emph{contractible
     finite-dimensional} homogeneous continua ($\mathrm{Cmp} \land \mathrm{LC} \land \mathrm{Hom}
-    \land \mathrm{FPP} \land \mathrm{Ctr} \land \mathrm{FD}$, $9$ nondegenerate candidates, tied
+    \land \mathrm{FPP} \land \mathrm{Ctr} \land \mathrm{FD}$, tied
     directly to the Bing--Borsuk conjecture \cite{bing-1951-continua,van-mill-1994-problems}).
   \item \textbf{Non-compact homogeneous or $\mathrm{CDH}$ fixed-point spaces:} By
     \Cref{thm:exclusions-v3}(1), no locally compact locally connected non-compact Polish space can
@@ -181,8 +168,7 @@ out in our 31-property grid:
 
 The following questions remain after the classification of subspaces of the real line.
 \begin{itemize}
-  \item Formalise van Mill's $\mathrm{C} \land \mathrm{LC} \land \mathrm{CDH} \implies
-    \mathrm{BiH}$ theorem \cite{mill-2011-cdh} and the compact connected group non-contractibility
+  \item Formalise the compact connected group non-contractibility
     obstruction \cite{hofmann-morris-1998}.
   \item Expand non-compact $\mathrm{NLC}$ and $\mathrm{WID} \land \neg\mathrm{CD}$ witness
     coverage via products, wedges, and countable powers of $\mathrm{RSWSpace}$,

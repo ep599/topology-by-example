@@ -13,9 +13,9 @@ import all TopologyByExample.Theorems.TelgarskyMenger
 /-!
 # A compact neighbourhood from a Menger strategy
 
-If compact sets have empty interior, construct successive dense open unions of disjoint
-patches labelled by histories of the game. A point in all these unions determines a play
-in which every response misses that point.
+If no open region has a finite dense subfamily from each cover, construct successive
+dense open unions of disjoint patches labelled by histories of the game. A point in all
+these unions determines a play in which every response misses that point.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -27,7 +27,7 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.SatE
 
-variable {X : Type*} [TopologicalSpace X] [ParacompactSpace X]
+variable {X : Type*} [TopologicalSpace X]
 
 private structure Level (X : Type*) [TopologicalSpace X] where
   patches : Set (Set X)
@@ -42,10 +42,9 @@ private def Follows (F : (ℕ → Set (Set X)) → ℕ → Set (Set X)) (n : ℕ
   Disjoint V (⋃₀ F p n) ∧ ∀ W : d.patches, (V ∩ W.val).Nonempty →
     ∀ i < n, p i = d.play W i
 
-private theorem nextLevel (h : NowhereLocallyCompactSpace X)
-    {F : (ℕ → Set (Set X)) → ℕ → Set (Set X)}
-    (hw : ∀ U : ℕ → Set (Set X), (∀ n, CoverGames.Legal .point (U n)) →
-      ∀ n, F U n ⊆ U n ∧ (F U n).Finite)
+private theorem nextLevel {F : (ℕ → Set (Set X)) → ℕ → Set (Set X)}
+    (h : ∀ p n, (∀ i < n, CoverGames.Legal .point (p i)) →
+      ¬ (interior (kset F p n)).Nonempty)
     (n : ℕ) (d : Level X) :
     ∃ e : Level X, ∀ V : e.patches, Follows F n d V.val (e.play V) := by
   let G : Set (Set X) := {V | IsOpen V ∧ V.Nonempty ∧
@@ -64,9 +63,7 @@ private theorem nextLevel (h : NowhereLocallyCompactSpace X)
   have hopen := ho.inter (d.op W hw')
   have hns : ¬ O ∩ W ⊆ kset F (d.play P) n := by
     intro hs
-    have hi := interior_maximal hs hopen (show x ∈ O ∩ W from ⟨hx, hxw⟩)
-    rw [h.out _ (isCompact_kset_of_paracompact hw hl)] at hi
-    exact hi
+    exact h _ _ hl ⟨x, interior_maximal hs hopen ⟨hx, hxw⟩⟩
   obtain ⟨y, hy, hmiss⟩ := not_subset.mp hns
   rw [kset, mem_iInter, not_forall] at hmiss
   obtain ⟨U, hu⟩ := hmiss
@@ -86,19 +83,23 @@ private theorem nextLevel (h : NowhereLocallyCompactSpace X)
     ⟨insert_subset hv hD.prop.1, hD.prop.2.insert fun T h _ ↦ hdis T h⟩
   exact hv.2.1.ne_empty (disjoint_self.mp (hdis V (hD.2 hi (subset_insert _ _) (mem_insert V D))))
 
-/-- A nonmeagre paracompact space with a winning Menger strategy has a compact
-neighbourhood of some point. -/
-theorem not_nowhereLocallyCompact_of_paracompact_strategicallyMenger
+private theorem exists_interior_kset
     (hw : CoverGames.Wins .point .fin .history X) (hm : ¬ IsMeagre (univ : Set X)) :
-    ¬ NowhereLocallyCompactSpace X := by
-  intro h
+    ∃ F : (ℕ → Set (Set X)) → ℕ → Set (Set X),
+      (∀ U : ℕ → Set (Set X), (∀ n, CoverGames.Legal .point (U n)) →
+        ∀ n, F U n ⊆ U n ∧ (F U n).Finite) ∧
+      ∃ p n, (∀ i < n, CoverGames.Legal .point (p i)) ∧ (interior (kset F p n)).Nonempty := by
   obtain ⟨F, hF, hwin⟩ := hw.out
+  refine ⟨F, fun U hl ↦ (hwin U hl).1, ?_⟩
+  by_contra hno
+  have h (p : ℕ → Set (Set X)) (n : ℕ) (hl : ∀ i < n, CoverGames.Legal .point (p i)) :
+      ¬ (interior (kset F p n)).Nonempty := fun hp ↦ hno ⟨p, n, hl, hp⟩
   have hu : CoverGames.Legal .point ({univ} : Set (Set X)) := by
     refine ⟨singleton_nonempty _, ?_, fun h ↦ (h rfl).elim, fun s _ ↦ ⟨univ, rfl, subset_univ s⟩⟩
     rintro _ rfl
     exact isOpen_univ
   let first : Level X := ⟨{univ}, by simp, by simp, by simp, fun _ _ ↦ {univ}, fun _ _ ↦ hu⟩
-  choose next hnext using nextLevel h (F := F) (fun U hl ↦ (hwin U hl).1)
+  choose next hnext using nextLevel h
   let d : ℕ → Level X := Nat.rec first next
   have hs (n : ℕ) (V : (d (n + 1)).patches) :
       Follows F n (d n) V.val ((d (n + 1)).play V) := hnext n (d n) V
@@ -122,5 +123,26 @@ theorem not_nowhereLocallyCompact_of_paracompact_strategicallyMenger
   obtain ⟨n, hn⟩ := mem_iUnion.mp hum
   rw [hF q _ n (fun i hi ↦ he i n hi)] at hn
   exact disjoint_left.mp (hs n (V (n + 1))).1 (hxv _) ⟨u, hn, hxu rfl⟩
+
+/-- A nonmeagre space with a winning Menger strategy has a nonempty open region
+on which each open cover admits a finite subfamily with dense union. -/
+theorem exists_open_finite_dense_of_secondCategory
+    (hw : CoverGames.Wins .point .fin .history X) (hm : ¬ IsMeagre (univ : Set X)) :
+    ∃ W : Set X, IsOpen W ∧ W.Nonempty ∧ ∀ U : Set (Set X), CoverGames.Legal .point U →
+      ∃ D ⊆ U, D.Finite ∧ W ⊆ closure (⋃₀ D) := by
+  obtain ⟨F, hf, p, n, hp, hn⟩ := exists_interior_kset hw hm
+  refine ⟨_, isOpen_interior, hn, fun U hu ↦ ?_⟩
+  obtain ⟨hsub, hfin⟩ := hf (extend p n U) (extend_legal hp hu) n
+  rw [extend_of_le le_rfl] at hsub
+  exact ⟨_, hsub, hfin, fun _ hx ↦ mem_iInter.mp (interior_subset hx) ⟨U, hu⟩⟩
+
+/-- A nonmeagre paracompact space with a winning Menger strategy has a compact
+neighbourhood of some point. -/
+theorem not_nowhereLocallyCompact_of_paracompact_strategicallyMenger [ParacompactSpace X]
+    (hw : CoverGames.Wins .point .fin .history X) (hm : ¬ IsMeagre (univ : Set X)) :
+    ¬ NowhereLocallyCompactSpace X := by
+  intro h
+  obtain ⟨F, hf, p, n, hp, hn⟩ := exists_interior_kset hw hm
+  exact hn.ne_empty (h.out _ (isCompact_kset_of_paracompact hf hp))
 
 end TopologyByExample.SatE

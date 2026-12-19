@@ -1105,6 +1105,102 @@ The union of the original cubes falls from 3,439,379,745,865,728 to
 **3,403,822,701,477,888** assignments. The full ZFC count falls from
 8,097,958,556,166,533,990 to **8,088,562,874,167,297,928**.
 
+## Closed points, compact neighbourhoods and paths
+
+At `bd1b86ca5`, **74,300** maximum cubes have dimension 40.
+The [eight implications](closed-point-bumps.txt) affect two disjoint
+families.
+
+* In the [saved cube](cube-bd1b86ca5.json), $T_0$ holds and limit point
+  compactness fails. [Bump functions at closed points](../../content/theorems/pseudocompact-bumps-limit-point.md)
+  exclude pseudonormality and pseudocompactness together with either
+  core compactness or weak local compactness. The four properties are
+  free, so the loss is $(1/4)(3/4)=3/16$, leaving **893,353,197,568**
+  assignments. This happens in 780 cubes. In another 60 the loss is
+  $3/32$.
+* A [Menger strategy in a space of second category](../../content/theorems/second-category-strategic-menger-region.md)
+  yields a nonempty open region on which each cover admits a finite
+  selection with dense union. In a semiregular space, hereditary
+  Lindelöfness or cardinality $\aleph_1$ then gives a countable local
+  $\pi$-base somewhere. Applying the compact neighbourhood arguments
+  for $k$-covers cuts 960 cubes, with losses from $3/256$ to $9/256$.
+
+Two further implications in this batch give injective paths in
+pseudoradial spaces and affect only assignments outside these maximum
+cubes. All 1,800 affected cubes retain a 39-dimensional face. No fixed
+background is excluded. **72,500** maximum cubes remain intact.
+The union of the original cubes falls from 2,770,498,719,055,872 to
+**2,739,473,787,912,192** assignments. The full ZFC count falls from
+8,088,562,874,167,297,928 to **8,028,957,634,554,967,864**.
+
+## Compact injections and finite orbits
+
+At `9a77e8b92` the maximum dimension is 40 with **72,500** cubes.
+In 2,160 of them all eight properties in the
+[exclusion](radial-orbits.txt) are free. The [saved cube](cube-9a77e8b92.json)
+is one of these. Each loses exactly $1/256$ of its assignments,
+leaving **1,095,216,660,480** and a 39-dimensional face. None of
+the fixed backgrounds is excluded.
+
+The [underlying theorem](../../content/theorems/compact-injections-finite-commuting-orbits.md)
+applies to a continuous injection into a pseudoradial compactly
+generated coherent well-filtered $T_D$ space whose homeomorphisms
+commute and have finitely many orbits. If the domain is infinite
+compact Hausdorff, it has a nontrivial convergent sequence. This rules
+out a copy of $\beta\mathbb N$.
+
+There are **70,340** intact maximum cubes. The union of the original
+cubes falls from 2,513,058,379,333,632 to **2,512,288,909,099,008**
+assignments. Full ZFC counts fall from 8,028,957,634,554,967,864 to
+**8,028,648,075,616,962,928**.
+
+## Cut points, compact tests and sequences at cardinality $\aleph_1$
+
+Starting at `a3ea2d512`, the [fourteen implications](aleph-one-and-compact-tests.txt)
+reduce the full ZFC count from 8,028,648,075,616,962,928 to
+**7,678,593,155,418,047,243**. This is **0.06432 effective bits**,
+the base-two logarithm of the ratio. We used sampled global reach to
+prioritise candidates, then counted exactly with all clauses together.
+
+* An [isolated point in a cut-point space](../../content/theorems/isolated-cut-two-closed-specialisations.md)
+  has two distinct closed specialisations. This forces $T_1$ under
+  several different separation or covering hypotheses.
+* Compact tests give sequentiality from a $\sigma$-locally finite
+  $k$-network. A [countable dispersion set](../../content/theorems/compact-tests-countable-dispersion.md)
+  also gives a criterion for sequentiality and countable tightness.
+* At cardinality $\aleph_1$, thinning through the countable ordinals
+  gives a [strong Choquet strategy](../../content/theorems/aleph-one-coherent-core-compact-choquet.md)
+  in semiregular coherent core-compact $d$-spaces, and gives compact
+  bounds under two $k$-cover hypotheses.
+
+Only the strong Choquet implication cuts any of the 70,340 maximum
+cubes. In the [saved cube](cube-a3ea2d512.json) strong Choquet is
+fixed false and the five hypotheses are free. This excludes $1/32$
+of its assignments, leaving **1,065,151,889,408**. In total 1,120
+cubes lose $1/32$ and 560 lose $1/64$. All retain a 39-dimensional
+face. No fixed background is excluded. **68,660** cubes of dimension
+40 remain intact. The union of the original cubes falls from
+2,488,435,331,825,664 to **2,483,977,961,078,784** assignments.
+
+## Cut-point spaces and compact exhaustions
+
+The [five implications](cut-points-and-games.txt) leave all **68,660**
+maximum cubes at `175eed5e4` intact. Their dimension stays 40.
+Nevertheless the full ZFC count falls from 7,678,593,155,418,047,243
+to **7,033,220,728,931,399,271**, a reduction of **8.405%** or
+**0.12666 effective bits**. This illustrates why we also look for
+exclusions outside the maximum cubes.
+
+* Every $T_1$ cut-point space is semi-Hausdorff. Under the countable
+  chain condition, the [endpoints of an injective path](../../content/theorems/cut-point-space-ccc-path-endpoints.md)
+  have disjoint open neighbourhoods. This gives Hausdorff and locally
+  Hausdorff criteria.
+* In a hereditarily Lindelöf countably paracompact space, a winning
+  $k$-Menger strategy gives a countable family cofinal in the compact
+  subsets.
+* In a $W$-space the $k$-Menger selection property alone gives compact
+  neighbourhoods.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1139,6 +1235,10 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/comp
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/discrete-kernels.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choquet-games.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/based-loops.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-point-bumps.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/radial-orbits.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aleph-one-and-compact-tests.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cut-points-and-games.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

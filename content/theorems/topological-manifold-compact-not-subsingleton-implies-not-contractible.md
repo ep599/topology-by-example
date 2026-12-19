@@ -14,6 +14,12 @@ A compact topological manifold without boundary with at least two points is not 
 
 ## Proof
 
+Every [contractible space is acyclic](contractible-implies-acyclic.md).
+A [compact manifold without boundary with at least two points cannot be acyclic](topological-manifold-compact-not-subsingleton-implies-not-acyclic.md).
+$\blacksquare$
+
+## Direct proof
+
 Suppose $X$ is such a manifold and is contractible. Dimension zero
 is impossible since $X$ would be discrete and connected. In dimension
 one we may replace $X$ by $X\times X$, a compact contractible surface.

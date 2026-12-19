@@ -80,12 +80,21 @@ This work-in-progress collection investigates thirty-one properties of
 Every Polish space is second countable, paracompact, perfectly normal, Baire and hereditarily
 Lindelöf; restricting to this ambient class collapses the standard separation, countability and
 covering hierarchies and concentrates attention on homotopy, local compactness, homogeneity,
-groupability, orderability and infinite-dimensional theory. Implications among these thirty-one
-properties restrict every Polish space to a cover of 3847 candidate combinations.
+groupability, orderability and infinite-dimensional theory.
+
+For instance, a connected locally connected countable dense homogeneous Polish
+space is [strongly $2$-homogeneous](../theorems/connected-locally-connected-polish-cdh-implies-strongly-2-homogeneous.md).
+Even without connectedness, homogeneity together with the other hypotheses
+[allows any two points to be swapped](../theorems/homogeneous-locally-connected-polish-cdh-implies-bihomogeneous.md).
+
+Two embeddings constrain compact Polish groups. A nontrivial connected
+component gives [an arc through the identity](../theorems/compact-group-arc.md).
+Infinite covering dimension gives [a closed Hilbert cube](../theorems/compact-group-hilbert-cube.md),
+so [weak infinite dimensionality forces finite dimension](../theorems/compact-group-weakly-infinite-dimensional-implies-finite-dimensional.md).
 
 ## Examples in ZFC
 
-In ZFC, 119 of the 3847 candidate combinations are currently realised by named Polish spaces and
+The examples include named Polish spaces and
 operator constructions built from them, spanning manifolds and real-line subspaces
 ([circle](../spaces/circle/index.md), [torus](../spaces/torus/index.md),
 [plane](../spaces/plane/index.md), [real line](../spaces/real-line/index.md),
@@ -106,6 +115,5 @@ rigid dendrites ([rigid compact dendrite](../spaces/rigid-dendrite/index.md),
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 7 of the 13566 candidate combinations are
-realised in ZFC and 13559 candidate combinations remain unresolved. An unresolved candidate records
-only the absence of an example or refutation here, not an open problem in the literature.
+The classification is partial. A combination left unresolved may still
+have a known example or obstruction in the literature.

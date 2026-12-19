@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0095
+resolution: literature_resolution
+side: consistent
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RealBoxScale.paracompact
+forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+points: 90
+notes: >-
+  Under 𝔟 = 𝔡 a dominating scale gives nested clopen partitions of the real
+  box product by eventual boundedness of weighted coordinate distances.
+  Each point has a first level at which its class admits a countable
+  subcover of the chosen shrinking. Refining on these disjoint classes
+  gives paracompactness. See M. E. Rudin, Some Conjectures, Open Problems
+  in Topology (1990), §VII, p. 191, for locally compact metric factors.
+  The certified hypothesis 𝔡 = ℵ₁ suffices and holds also in the random
+  real model with 𝔠 = ℵ₂. The ZFC paracompactness question remains open.

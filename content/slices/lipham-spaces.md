@@ -79,11 +79,11 @@ paracompact, Lindelöf, Baire, non-compact, non-$\sigma$-compact, not locally co
 have a countable dispersion set; studying these properties over general Lipham spaces maps the
 exact obstructions and constructions along the road toward (or ruling out) a Polish example.
 
-Every [separable](../properties/separable.md) [countable dense homogeneous](../properties/countable-dense-homogeneous.md) space has [open homeomorphism orbits](../theorems/separable-cdh-implies-open-orbits.md), and a [connected space with open orbits is homogeneous](../theorems/open-orbits-connected-implies-homogeneous.md). So a separable countable dense homogeneous Lipham space is homogeneous. The implications among the nineteen properties leave 755 candidate combinations for Lipham spaces.
+Every [separable](../properties/separable.md) [countable dense homogeneous](../properties/countable-dense-homogeneous.md) space has [open homeomorphism orbits](../theorems/separable-cdh-implies-open-orbits.md), and a [connected space with open orbits is homogeneous](../theorems/open-orbits-connected-implies-homogeneous.md). So a separable countable dense homogeneous Lipham space is homogeneous. In fact, since [a biconnected space cannot be a cut-point space](../theorems/biconnected-implies-not-cut-point-space.md), it is [strongly $2$-homogeneous](../theorems/connected-separable-cdh-not-cut-point-space-implies-strongly-2-homogeneous.md).
 
 ## Examples in ZFC
 
-In ZFC, 64 of the 755 candidate combinations are currently realised, one by each of the examples below. Each example is followed by exactly those of the nineteen properties that it has; it lacks all the others. Among these examples every property takes both truth values except second countability and complete metrizability, which all of them lack.
+The examples below realise 64 distinct combinations in ZFC. Each example is followed by exactly those of the nineteen properties that it has; it lacks all the others. Among these examples every property takes both truth values except second countability and complete metrizability, which all of them lack.
 
 ### Ultrafilter topologies
 
@@ -199,4 +199,5 @@ Under [Vidnyánszky's coanalytic induction principle](../axioms/vidnyanszky-coan
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 64 of the 755 candidate combinations are realised in ZFC, four further combinations are realised under $\mathsf{CH}$, and 687 candidate combinations remain without a checked resolution. An unresolved candidate records only the absence of an example or refutation here, not an open problem in the literature.
+The classification is partial. A combination left unresolved may still
+have a known example or obstruction in the literature.

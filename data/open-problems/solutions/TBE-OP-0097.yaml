@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0097
+resolution: equivalent
+equivalent_to: TBE-OP-0044
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KechrisLouveauCoding.dichotomy_iff_conjecture
+points: 180
+notes: >-
+  The two formulations of the Kechris–Louveau conjecture use different
+  alphabets for E₁. Apply the Borel isomorphism theorem to the reals and
+  Cantor space. Coordinatewise recoding in either direction preserves and
+  reflects eventual equality, and precomposition preserves Borel reductions.
+  The orbit alternatives agree, so the dichotomy is equivalent to the
+  implication in TBE-OP-0044. The conjecture itself remains undecided here.

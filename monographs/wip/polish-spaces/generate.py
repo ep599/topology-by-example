@@ -2,7 +2,7 @@
 of Topology by Example WIP: Polish Spaces.
 
 Reads canonical data from content/, data/sources/index.yaml, and
-content/certificates/polish-spaces/manifest.json.
+content/certificates/polish-spaces/witnesses.json.
 """
 from __future__ import annotations
 
@@ -316,7 +316,7 @@ def generate_summary_tables(c, m) -> str:
         r"Category & Profiles & Share of candidates \\",
         r"\midrule",
         f"Candidate cover (after $\\ZFC$ exclusion theorems) & {n_cands:,} & 100.0\\% \\\\",
-        f"Realised in $\\ZFC$ (verified in Lean~4) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.2f}\\% \\\\",
+        f"Realised in $\\ZFC$ (verified by replay) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.2f}\\% \\\\",
         f"Remaining unresolved candidates & {n_unres:,} & {100.0 * n_unres / n_cands:.2f}\\% \\\\",
         r"\bottomrule",
         r"\end{tabular}",
@@ -602,7 +602,7 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     witnesses = m["witnesses"]
     lines = [
         "% Auto-generated ZFC witness table",
-        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified Polish space profiles currently certified in {lean_code_tex('TopologyByExample.Slices.PolishSpaces.AllWitnessRows')}. Each 31-bit string records truth values in the canonical property order of Table~\\ref{{tab:polish-property-coverage}}.",
+        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified Polish space profiles obtained by replaying constructions with the verified library. Each 31-bit string records truth values in the canonical property order of Table~\\ref{{tab:polish-property-coverage}}.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r l >{\raggedright\arraybackslash}p{5.8cm}@{}}",
@@ -692,7 +692,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     lines = [
         "% Auto-generated exclusion theorem list",
-        f"Under the ambient Polish hypotheses $\\mathrm{{CMet}} \\land \\mathrm{{Sep}}$, the canonical Lean~4 implication library restricts all Polish spaces to {len(m['candidate_patterns']):,} candidate combinations (verified in {lean_code_tex('TopologyByExample.Slices.PolishSpaces.CandidateCoverage')}). The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 31 study properties and ambient hypotheses (additional multi-step exclusions pass through auxiliary properties such as $T_1$, $T_2$, second countability, complete normality, and the Baire property).",
+        f"Under the ambient Polish hypotheses $\\mathrm{{CMet}} \\land \\mathrm{{Sep}}$, the canonical Lean~4 implication library restricts all Polish spaces to {len(m['candidate_patterns']):,} candidate combinations by projection onto the study properties. The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 31 study properties and ambient hypotheses (additional multi-step exclusions pass through auxiliary properties such as $T_1$, $T_2$, second countability, complete normality, and the Baire property).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{3.2cm}@{}}",

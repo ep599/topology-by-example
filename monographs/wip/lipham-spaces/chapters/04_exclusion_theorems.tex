@@ -5,7 +5,7 @@
 
 Under the ambient Lipham-space hypothesis ($|X| > 1 \land T_1 \land \mathrm{Bic} \land \neg\mathrm{Disp}$),
 the Lean~4 implication library reduces the $524{,}288$ Boolean assignments to \LipCandCount\
-candidates through four main mechanisms:
+candidates. The following implications account for some of the exclusions.
 \begin{enumerate}
   \item \emph{Separation and metrizability chains:}
     $\mathrm{CM} \Rightarrow \mathrm{Met} \Rightarrow T_6 \Rightarrow T_4 \Rightarrow T_{3\frac{1}{2}} \Rightarrow T_3 \Rightarrow T_2$,
@@ -18,13 +18,17 @@ candidates through four main mechanisms:
     $\mathrm{CM} \land \mathrm{Sep} \Rightarrow \mathrm{CDS}$ (formalising Lipham's countable
     dispersion set observation for Polish biconnected spaces).
   \item \emph{Baire and symmetry interactions:}
-    $\mathrm{CM} \Rightarrow \mathrm{Baire}$ and $\mathrm{CDH} \Rightarrow \mathrm{Hom}$.
+    $\mathrm{CM} \Rightarrow \mathrm{Baire}$. A separable CDH Lipham space
+    is homogeneous by connectedness. It has no cut point, since a cut
+    point of a biconnected space is a dispersion point. The stabiliser
+    of a point has open orbits on the connected complement, hence acts
+    transitively there. This gives strong $2$-homogeneity. Separability
+    matters here, since the CDH condition holds vacuously in its absence.
   \item \emph{Locally connected hyperconnectedness obstructions (ZFC):}
     Every locally connected Lipham space is hyperconnected (every two nonempty open sets meet).
     Via Hewitt's dispersion-character resolvability theorem and the general ZFC theorem that
-    every separable hyperconnected $\mathrm{CDH}$ space is homogeneous, this yields eight ZFC
-    obstructions collapsing the locally connected sector from $228$ to $24$ candidates
-    ($1{,}075 \to 871$ overall):
+    every separable hyperconnected $\mathrm{CDH}$ space is homogeneous, one obtains the following
+    restrictions on locally connected spaces.
     $\mathrm{LC} \Rightarrow \neg 1\mathrm{C}$,
     $\mathrm{Sep} \land \mathrm{LC} \Rightarrow \mathrm{CDS}$,
     $\mathrm{LC} \land \mathrm{CDS} \Rightarrow \mathrm{Sep}$ (hence $\mathrm{Sep} \Leftrightarrow \mathrm{CDS}$

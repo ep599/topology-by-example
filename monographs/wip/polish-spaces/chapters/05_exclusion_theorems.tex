@@ -1,14 +1,11 @@
 \chapter{Formalised Exclusion Theory}
 \label{chap:exclusions}
 
-Between Version~0.1.0 and Version~\MonographVersion, the Lean~4 implication library for Polish
-spaces expanded from $49$ foundational theorems ($13{,}566$ candidates) to $82$ direct $\ZFC$
-implication theorems inside the 31-property alphabet (together with auxiliary implications passing
-through separation, countability, and Baire category), reducing the candidate cover by $78.4\%$ to
-\PolishCandCount\ profiles. Every result stated as a Theorem in this chapter is machine-checked in
-Lean~4 without axioms beyond $\ZFC$ (and compiled into the sparse candidate certificate
-\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Slices.\allowbreak{}PolishSpaces.\allowbreak{}CandidateCoverage});
-\Cref{app:theorems} provides the full mechanical index.
+Under the Polish hypotheses the implication theorems leave \PolishCandCount\
+candidate profiles from the original cover of $13{,}566$.
+\Cref{app:theorems} lists the direct implications among the study
+properties. Other deductions pass through auxiliary properties such as
+first countability, a hypothesis in the Hilbert cube theorem for groups.
 
 \section{Core Structural Implications}
 
@@ -423,3 +420,78 @@ $V\setminus\{x\}$, so it contains a point of the dense set on each side.
 The path chosen for these two points in the basic neighbourhood passes
 through $x$. Thus countably many compact path images cover $X$, a
 contradiction by the Baire category theorem. $\blacksquare$
+
+\section{Arcs and cubes in compact groups}
+
+A compact Polish group with a nontrivial connected component contains
+an arc. If its covering dimension is infinite it contains a closed copy
+of the Hilbert cube. These conclusions also follow from the dimension
+theorem for homogeneous spaces of compact groups
+\cite[Theorem~3.9]{hofmann-morris-2000-dimension}. We explain a direct
+construction that keeps track of the arcs inside closed subgroups.
+
+Let $H$ be a closed subgroup of a compact Hausdorff group $G$ and
+suppose the identity component of $H$ is nontrivial. Choose a continuous
+finite-dimensional unitary representation $\rho$ of $G$ that detects a
+nonidentity element of this component. The real part of the trace
+therefore ranges over a nondegenerate interval on the component.
+There are only countably many sums of roots of unity, so for some element
+$g$ the matrix $\rho(g)$ has an eigenvalue $w$ of infinite order.
+Its eigenline is invariant under all powers of $g$ and hence under
+$A=\overline{\langle g\rangle}$. The scalar action of this compact
+abelian group on the line gives a character $\chi$ with $\chi(g)=w$.
+
+Send $\chi$ to $1$ and extend this assignment to a homomorphism
+$u$ from the discrete dual of $A$ to $\R$ by divisibility. For
+each real $t$, the character $\lambda\mapsto\exp(it u(\lambda))$
+of this dual is evaluation at a point of $A$ by compact abelian
+duality. The point varies continuously with $t$ since evaluation
+embeds $A$ into a product of circles. On $[0,1]$ even the chosen
+representation distinguishes its values, by the eigenline.
+
+Now let $G$ be infinite-dimensional and first countable. The common
+kernel of any finite family of representations has a nontrivial
+identity component. Otherwise the map to the matrix entries has totally
+disconnected fibres and the dimension bound for light maps makes $G$
+finite-dimensional. Fix a countable base of open identity neighbourhoods
+and begin with $H_0=G$. Choose an arc in $H_n$ as above.
+Intersect $H_n$ with the kernel of its detector and with finitely many
+further kernels to obtain $H_{n+1}$ inside the $n$th basic identity
+neighbourhood. This is possible by separation and compactness outside
+that neighbourhood.
+
+For a point of the Hilbert cube multiply the first $n$ arc values in
+order, then take the left coset of $H_n$ with this representative.
+The nested compact cosets have exactly one common point since the
+subgroups have trivial intersection. The resulting map has closed
+graph and compact target, hence is continuous. At the first differing
+coordinate the corresponding detector separates the products after
+cancellation of the common prefix. This gives a closed embedding.
+Consequently total path disconnectedness implies total disconnectedness
+in compact Polish groups, and weak infinite dimensionality implies
+finite dimension since it passes to closed subspaces and fails for the
+Hilbert cube.
+
+\section{Finite stabilisers and locally connected CDH spaces}
+
+A connected, locally connected Polish CDH space is strongly
+$2$-homogeneous \cite[Corollary~5.5]{van-mill-2013-n-homogeneity}.
+Thus any ordered pair of distinct points can be carried to any other
+by a homeomorphism. This holds vacuously for spaces of size at most one.
+Otherwise the space is homogeneous. If one point cuts the space, every
+point does, and the cut-point characterisation gives the real line.
+An affine map then moves the two points as prescribed.
+
+In the remaining case first move the first point to its destination $p$.
+For a Tychonoff separable CDH space without isolated points, the
+orbits of the pointwise stabiliser of a finite set are open in its
+complement \cite[Corollary~3.3]{van-mill-2013-n-homogeneity}.
+The complement of $\{p\}$ is connected,
+so consists of one orbit. This moves the second point while fixing $p$.
+
+Even a disconnected homogeneous locally connected Polish CDH space is
+bihomogeneous. Its components are clopen and inherit the CDH property.
+Within one component extend a swap by the identity. For points in
+different components, restrict a homeomorphism carrying the first point
+to the second to the first component, use its inverse on the second,
+and fix all remaining components.

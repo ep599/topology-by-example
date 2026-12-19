@@ -3,9 +3,8 @@
 
 \section{Verified ZFC and conditional witnesses}
 
-Version~\MonographVersion\ certifies twenty-four complete 19-bit ZFC Lipham witnesses and five
-complete 19-bit conditional witnesses under $\mathsf{CH}$ in Lean~4, realising both truth values
-of every one of the nineteen studied properties:
+The atlas contains \LipZfcCount\ profiles realised in $\ZFC$. Four more
+are realised under $\mathsf{CH}$. We describe some of the constructions.
 \begin{itemize}
   \item \textbf{Seventeen non-Hausdorff ultrafilter and doubled constructions (ZFC):} eleven
     locally-connected ultrafilter spaces realising $11$ of the $24$ locally-connected candidates
@@ -63,16 +62,6 @@ of every one of the nineteen studied properties:
     closed-discrete port of the complete metric dispersion-free biconnected space with $\omega_1$.
     This yields a \emph{completely normal}, non-perfectly-normal, \emph{non-first-countable},
     non-separable, non-paracompact, \emph{Baire}, non-homogeneous Lipham space with a countable
-    dispersion set, closing $\neg 1\mathrm{C} \land \mathrm{Baire}$ under $\mathsf{CH}$.
+    dispersion set. Its profile also occurs in $\ZFC$, realised by the
+    amalgam port bouquet over $\omega_1$.
 \end{itemize}
-
-\section{Remaining seed inventory}
-
-Beyond these twenty-nine completed 19-bit profiles (twenty-four ZFC and five $\mathsf{CH}$), every
-guaranteed-new ZFC Lipham profile in the repository's existing space inventory has been harvested.
-The remaining fifty-one partial Lean-verified Lipham spaces (including Miller's original
-biconnected set~\cite{miller-1932-ajm}, the punctured-fan ultrafilter attachments, the six Swingle
-dense-filter expansions~\cite{swingle-1931}, and several $\mathsf{CH}/\diamondsuit$ Miller/Nyikos
-attachment and blow-up variants) are all compatible with at least one of the twenty-nine completed
-19-bit profiles above, though some may still separate on $\sigma$-compactness, separability, or
-Baire category if refined further.

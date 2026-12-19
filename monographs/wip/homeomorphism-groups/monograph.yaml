@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Homeomorphism Groups
 subtitle: A Work-in-Progress Partial Classification of Twenty-Three Properties of Homeomorphism Groups of T0 Spaces
-version: "0.16.0"
+version: "0.17.0"
 date: "2026-12-19"
 slice: homeomorphism-groups
 summary: >-
@@ -19,11 +19,11 @@ summary: >-
   connected, metrizable, discrete, finite). Lean 4-verified exclusion
   theorems---including Arens's compact Hausdorff and locally compact locally
   connected compact-open group theorems, Ford's strong local homogeneity
-  theorem, the separable T1 CDH-torsion discreteness theorem, orbit and
-  stabiliser bounds, clopen localisation, and subsingleton collapses---restrict all T0 spaces from
-  8,388,608 truth assignments to 3,047 candidate profiles, while 466 verified ZFC
+  theorem, the separable T1 CDH-torsion discreteness theorem, strong 2-homogeneity of connected compact metrizable CDH spaces,
+  orbit and stabiliser bounds, clopen localisation, and subsingleton collapses---restrict all T0 spaces from
+  8,388,608 truth assignments to 3,044 candidate profiles, while 466 verified ZFC
   witnesses spanning finite posets, right-order topologies, cofinite and
   cocountable spaces, manifolds, solenoids, zero-dimensional metric spaces, van Mill’s Boolean group and
   rigid dendrite sums realise every study property both positively and
-  negatively and leave 2,581 unresolved candidates organised into a structured
+  negatively and leave 2,578 unresolved candidates organised into a structured
   research frontier.

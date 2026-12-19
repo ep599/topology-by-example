@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Compact Connected CW-Complexes
 subtitle: A Work-in-Progress Partial Classification of Nineteen Algebraic, Dimensional, and Symmetry Properties of Finite Connected CW-Complexes
-version: "0.3.4"
+version: "0.4.0"
 date: "2026-12-19"
 slice: compact-connected-cw-complexes
 summary: >-
@@ -26,9 +26,10 @@ summary: >-
   homogeneity. Lean 4-verified exclusion theorems---including Hurewicz and
   Mayer-Vietoris homology obstructions, finite connected graph (1-dimensional
   CW) classification via bouquet homotopy equivalences, tree vs. cycle
-  fixed-point dichotomies, and the characterisation of homogeneous finite graphs
-  as the circle---restrict all compact connected CW-complexes from 524,288 truth
-  assignments to 501 candidate profiles. Examples in ZFC realise 87 of these,
-  leaving 414 unresolved. The classification is complete in covering dimension
+  fixed-point dichotomies, the characterisation of homogeneous nontrivial
+  connected finite graphs as the circle, and top homology obstructions for
+  homogeneous complexes---restrict all compact connected CW-complexes from 524,288 truth
+  assignments to 443 candidate profiles. Examples in ZFC realise 188 of these,
+  leaving 255 unresolved. The classification is complete in covering dimension
   at most one. Higher-dimensional examples include a contractible finite
   complex with infinitely many homeomorphism orbits.

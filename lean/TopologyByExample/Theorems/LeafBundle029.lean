@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Theorems.TinyBundle063
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.TinyBundle017
-import all TopologyByExample.Theorems.PolishSpacesSmallStrata
+import TopologyByExample.Theorems.CdhPairsComponents
+import TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.TinyBundle039
 
 /-!
@@ -145,8 +146,6 @@ public section
 open Set TopologicalSpace Topology
 
 namespace TopologyByExample.PolishSpaces
-
-open OpenProblems.Solutions.ClopenTranslationSwap
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -327,25 +326,7 @@ theorem homogeneous_cdh_bihomogeneous : BihomogeneousSpace X := by
   · have : StronglyTwoHomogeneousSpace X := stronglyTwoHomogeneous_of_totallySeparated
     exact HomeoGroups.stronglyTwoHomogeneous_bihomogeneous
   have ho := homogeneous_cdh_components_open ht
-  constructor
-  intro x y
-  have hc : IsClopen (connectedComponent x) := ⟨isClosed_connectedComponent,ho x⟩
-  by_cases hy : y ∈ connectedComponent x
-  · have := good_component ho x
-    obtain ⟨f,hfx,hfy⟩ := BihomogeneousSpace.out (⟨x,mem_connectedComponent⟩ : connectedComponent x)
-      ⟨y,hy⟩
-    exact ⟨extendClopenHomeomorph hc f,by simp [extendClopenHomeomorph, mem_connectedComponent,hfx],
-      by simp [extendClopenHomeomorph, hy,hfy]⟩
-  obtain ⟨f,hf⟩ := HomogeneousSpace.out x y
-  have hd (z) (hz : z ∈ connectedComponent x) : f z ∉ connectedComponent x := by
-    have hm : f z ∈ connectedComponent y := by
-      rw [← hf,← component_image]
-      exact mem_image_of_mem _ hz
-    exact disjoint_left.mp (connectedComponent_disjoint (mt connectedComponent_eq_iff_mem.mp hy)) hm
-  refine ⟨clopenSwap f _ hc hd,(clopenSwap_apply_of_mem _ _ _ _ mem_connectedComponent).trans hf,?_⟩
-  have hfy : f.symm y = x := f.symm_apply_eq.mpr hf.symm
-  simp only [clopenSwap, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, hy, ↓reduceIte, hfy,
-      mem_connectedComponent]
+  exact bihomogeneous_of_open_components ho (good_component ho)
 
 end TopologyByExample.PolishSpaces
 

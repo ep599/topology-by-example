@@ -47,7 +47,7 @@
            countable-subsets-omega-one-times-omega-one, countable-subsets-omega-one, lex-finitely-supported-integer-functions]
 - id: pointwise-function-spaces
   name: Pointwise function spaces
-  spaces: [cp-sorgenfrey-line, cp-omega-one, cp-omega-one-plus-one, cp-cp-omega-one-plus-one]
+  spaces: [cp-rationals, cp-unit-interval, cp-sorgenfrey-line, cp-omega-one, cp-omega-one-plus-one, cp-cp-omega-one-plus-one]
 - id: planks
   name: Planks
   spaces: [tychonoff-plank, deleted-tychonoff-plank, deleted-ordinal-square, alexandroff-plank, thomas-plank, dieudonne-plank, dieudonne-plank-aleph-one,
