@@ -8,7 +8,9 @@ import pytest
 from topology_by_example.cube_recipes import additional_suppliers, replay_many
 from topology_by_example.finite_sums import EULER, FG, HFPP
 from topology_by_example.profile_dag import OperatorEngine, extract_theory_cnf
-from topology_by_example.torsion_faces import FiniteCorrections, variants
+from topology_by_example.torsion_faces import (
+    BALANCED, CORRECTIONS, FIVE, NINE, FiniteCorrections, euler_value, variants,
+)
 
 
 @pytest.mark.integration
@@ -24,13 +26,14 @@ def test_torsion_orbit_cardinality_obstruction(real_content):
 @pytest.mark.integration
 def test_torsion_without_weak_lindelofness(real_content):
     tree = "private-extension(closed-extension(rigid-cardinal-tree))"
-    names = (tree, f"sum({tree},two-pole-three-point-discrete)")
+    signs = {"torsion-homeomorphism-group": True, "weakly-lindelof": False,
+             "pseudocompact": True, FG: True, EULER: True}
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
-        leaves, corrected = (row for _, row, _ in additional_suppliers(engine, names))
-    for row in (leaves, corrected):
-        assert row["torsion-homeomorphism-group"] and not row["weakly-lindelof"]
-        assert row["pseudocompact"] and row[FG]
-    assert not leaves[EULER] and corrected[EULER]
+        sources = list(additional_suppliers(engine, [tree]))
+        _, leaves, _ = sources[0]
+        assert leaves["torsion-homeomorphism-group"] and not leaves["weakly-lindelof"]
+        assert leaves["pseudocompact"] and leaves[FG] and not leaves[EULER]
+        assert FiniteCorrections(engine, tuple(signs), sources).row(signs)["euler_zero"]
 
 
 @pytest.mark.integration
@@ -82,3 +85,41 @@ def test_torsion_with_large_closed_discrete_sets(real_content):
     assert finite["finitely-many-orbits"]
     assert continuum["radial"] and continuum["finite-dimensional"]
     assert continuum["weakly-locally-compact"] and continuum["weight-at-most-c"]
+
+
+@pytest.mark.integration
+def test_signed_euler_values(real_content, monkeypatch):
+    pole = f"two-pole-extension({FIVE})"
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        assert euler_value(engine, FIVE) == -1
+        assert euler_value(engine, pole) == 3
+        assert euler_value(engine, NINE) == -1
+        assert euler_value(engine, "sum(one-point-space,one-point-space)") == 2
+        assert euler_value(engine, "two-pole-extension(sum(one-point-space,one-point-space))") == 0
+        assert euler_value(engine, "discrete-three") is None
+        assert tuple(euler_value(engine, name) for name in CORRECTIONS) == (1, -1)
+        assert euler_value(engine, BALANCED) == 0
+        for theorem, expr in [
+                ("rationally-acyclic-euler-value", "one-point-space"),
+                ("sum-euler-value", "sum(one-point-space,one-point-space)"),
+                ("two-pole-euler-characteristic", NINE),
+                ("private-extension-euler-characteristic", CORRECTIONS[1])]:
+            with monkeypatch.context() as m:
+                m.delitem(real_content.theorems, theorem)
+                assert euler_value(engine, expr) is None
+
+
+@pytest.mark.integration
+def test_euler_correction_with_trivial_first_homology(real_content):
+    signs = {"torsion-homeomorphism-group": True, "trivial-first-homology": True,
+             EULER: True, "semiregular": True}
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        positive, negative = (r for _, r, _ in additional_suppliers(engine, CORRECTIONS))
+        for row in (positive, negative):
+            assert row["finite"] and row["trivial-first-homology"]
+            assert row["semiregular"] and row["torsion-homeomorphism-group"]
+        corrections = FiniteCorrections(engine, tuple(signs), additional_suppliers(engine, CORRECTIONS))
+        fixed = corrections.row({**signs, HFPP: True})
+        assert fixed["summands"] == [BALANCED] and not fixed["double"]
+        assert corrections.row({**signs, HFPP: False})["double"]
+        assert corrections.row({**signs, HFPP: True, EULER: False}) is None

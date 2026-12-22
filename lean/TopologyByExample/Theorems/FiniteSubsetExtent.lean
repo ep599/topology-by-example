@@ -11,6 +11,10 @@ public import Mathlib.Topology.DiscreteSubset
 /-!
 # A large closed discrete set in the four-level order
 
+The ordered space and its group action are from David R. MacIver’s
+FiniteSubsetOrder. We use the common upper bound of a family of minimal
+points to detect a closed discrete set in the coarse topology.
+
 Written by Codex (OpenAI, GPT-6) under the direction of Evgenii Pavlov (@ep599).
 -/
 

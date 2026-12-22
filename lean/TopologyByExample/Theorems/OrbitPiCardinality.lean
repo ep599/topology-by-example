@@ -5,18 +5,25 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Theorems.OrbitRestrictions
-import all TopologyByExample.Theorems.OrbitRestrictions
-import all TopologyByExample.Theorems.NetworkMultiplicity
+public import TopologyByExample.Theorems.FiberBounds
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.PiBases
+public import TopologyByExample.Cardinals.Inequalities
+import all TopologyByExample.Theorems.FiberBounds
+import Mathlib.Tactic.TypeStar
 
 /-!
-# Bounding homeomorphism orbits by a global π-base
+# Recovering the regular open action from intersections with rectangles
 
-Take local π-bases at the points of a dense set. Recording one dense point
-in the image of each basic set determines a homeomorphism up to topological
-indistinguishability in a semiregular space. This works for noncommuting actions.
+A continuous open map between spaces with π-bases defines a relation on
+the two index sets. Record the basic rectangles meeting its graph.
+The relation recovers inverse images of regular open sets.
 
-This file was written by OpenAI Codex (GPT-6) under the direction of Evgenii Pavlov.
+For comparison, David R. MacIver's OrbitRestrictions.lean treats abelian
+actions using local π-bases at orbit representatives. The argument here
+uses the graph relation for a global π-base and allows nonabelian actions.
+
+Written by Codex (OpenAI, GPT-6) under the direction of Evgenii Pavlov (@ep599).
 -/
 
 public section
@@ -26,69 +33,113 @@ open Cardinal hiding univ
 
 namespace TopologyByExample.OrbitRestrictions
 
-variable {X : Type*} [TopologicalSpace X] [SemiregularSpace X] [CountablePiCharacter X]
+variable {X Y I J : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-private theorem dense_codes {D : Set X} (hd : Dense D) :
-    ∃ c : (X ≃ₜ X) → D → ℕ → D, ∀ f g, c f = c g → ∀ x, Inseparable (f x) (g x) := by
-  choose B hb using fun d : D ↦ PiBounds.local_family d.val
-  have pick (f : X ≃ₜ X) (d : D) (n : ℕ) : ∃ a : D, a.val ∈ f '' B d n := by
-    obtain ⟨ho, hn⟩ := (hb d).1 _ (mem_range_self n)
-    obtain ⟨a, h, ha⟩ := hd.inter_open_nonempty _ (f.isOpenMap _ ho) (hn.image f)
-    exact ⟨⟨a, ha⟩, h⟩
-  choose c hc using pick
-  have meet (f g : X ≃ₜ X) (he : c f = c g) (U : Set X) (hu : IsOpen U)
-      (hn : U.Nonempty) : (f '' U ∩ g '' U).Nonempty := by
-    obtain ⟨x, hx, hxD⟩ := hd.inter_open_nonempty _ hu hn
-    let d : D := ⟨x, hxD⟩
-    obtain ⟨_, ⟨n, rfl⟩, hs⟩ := (hb d).2 _ hu hx
-    refine ⟨(c f d n).val, image_mono hs (hc f d n), ?_⟩
-    rw [he]
-    exact image_mono hs (hc g d n)
-  refine ⟨c, fun f g he x ↦ inseparable_iff_forall_isOpen.mpr fun _ ho ↦ ?_⟩
-  exact ⟨mem_of_intersections (meet f g he) ho, mem_of_intersections (meet g f he.symm) ho⟩
+/-- Record which rectangles meet the graph of a map. -/
+def rectangles (A : I → Set X) (B : J → Set Y) (f : X → Y) : Set (I × J) :=
+  {ij | (A ij.1 ∩ f ⁻¹' B ij.2).Nonempty}
 
-/-- A bound on the number of orbits and on the size of each indistinguishability
-class lifts to the same bound on the whole space. -/
-theorem card_bound_of_dense_codes (hd : Cardinals.density X ≤ 𝔠)
-    (horb : #(Quotient (homeoOrbitSetoid X)) ≤ 2 ^ 𝔠)
-    (hclass : ∀ x : X, #{y : X | Inseparable y x} ≤ 2 ^ 𝔠) :
-    #X ≤ 2 ^ 𝔠 := by
-  obtain ⟨D, hD, hc⟩ := Cardinals.exists_dense_mk_le_density X
-  obtain ⟨c, hcode⟩ := dense_codes hD
-  have hsize : #(D → ℕ → D) ≤ 2 ^ 𝔠 := by
-    rw [← power_def]
-    exact ((power_le_power_right (PiBounds.seq_size (hc.trans hd))).trans
-      (power_le_power_left continuum_ne_zero (hc.trans hd))).trans_eq
-        (power_self_eq aleph0_le_continuum)
-  have hmul := mul_eq_self (aleph0_le_continuum.trans (cantor 𝔠).le)
-  let q := Quotient.mk (homeoOrbitSetoid X)
-  refine le_trans (b := #(Quotient (homeoOrbitSetoid X)) * 2 ^ 𝔠) ?_
-    ((mul_le_mul' horb le_rfl).trans_eq hmul)
-  apply mk_le_mk_mul_of_mk_preimage_le q
-  intro a
-  choose f hf using fun y : (q ⁻¹' {a}) ↦ Quotient.exact
-    ((Quotient.out_eq a).trans (show q y.val = a from y.property).symm)
-  refine le_trans (b := #(D → ℕ → D) * 2 ^ 𝔠) ?_
-    ((mul_le_mul' hsize le_rfl).trans_eq hmul)
-  apply mk_le_mk_mul_of_mk_preimage_le (c ∘ f)
-  intro u
-  rcases ((c ∘ f) ⁻¹' {u}).eq_empty_or_nonempty with h | ⟨y, hy⟩
-  · rw [h, mk_eq_zero]
-    exact zero_le
-  have hs : (c ∘ f) ⁻¹' {u} ⊆ Subtype.val ⁻¹' {z : X | Inseparable z y.val} := by
-    intro z hz
-    have heq := (show c (f z) = u from hz).trans (show c (f y) = u from hy).symm
-    change Inseparable z.val y.val
-    simpa only [hf] using hcode _ _ heq a.out
-  exact (mk_le_mk_of_subset hs).trans
-    ((mk_preimage_of_injective _ _ Subtype.val_injective).trans (hclass y.val))
+variable {A : I → Set X} {B : J → Set Y}
+  (ha : ∀ U : Set X, IsOpen U → U.Nonempty → ∃ i, IsOpen (A i) ∧ (A i).Nonempty ∧ A i ⊆ U)
+  (hb : ∀ V : Set Y, IsOpen V → V.Nonempty → ∃ j, (B j).Nonempty ∧ B j ⊆ V)
 
-/-- Torsion forces finite indistinguishability classes. -/
-theorem torsion_pi [TorsionHomeomorphismGroup X] [FinitelyManyOrbitsSpace X]
+include ha hb in
+/-- Every open rectangle meeting the graph contains a basic rectangle meeting it. -/
+theorem meets_graph_iff {f : X → Y} (hf : Continuous f) (ho : IsOpenMap f)
+    {U : Set X} {V : Set Y} (hU : IsOpen U) (hV : IsOpen V) :
+    (U ∩ f ⁻¹' V).Nonempty ↔
+      ∃ i j, A i ⊆ U ∧ B j ⊆ V ∧ (i, j) ∈ rectangles A B f := by
+  constructor
+  · intro h
+    obtain ⟨i, hi, hn, hs⟩ := ha _ (hU.inter (hV.preimage hf)) h
+    obtain ⟨j, ⟨y, hy⟩, ht⟩ := hb _ (ho _ hi) (hn.image f)
+    obtain ⟨x, hx, rfl⟩ := ht hy
+    exact ⟨i, j, hs.trans inter_subset_left, ht.trans
+      (image_subset_iff.mpr (hs.trans inter_subset_right)), x, hx, hy⟩
+  · rintro ⟨i, j, hi, hj, x, hx, hy⟩
+    exact ⟨x, hi hx, hj hy⟩
+
+include ha hb in
+/-- Two continuous open maps with the same rectangle incidences agree on
+inverse images in the Boolean algebra of regular opens. -/
+theorem regularOpen_preimage_eq {f g : X → Y} (hf : Continuous f) (of' : IsOpenMap f)
+    (hg : Continuous g) (og : IsOpenMap g) (he : rectangles A B f = rectangles A B g)
+    {V : Set Y} (hv : IsRegularOpen V) : f ⁻¹' V = g ⁻¹' V := by
+  have hc : closure (f ⁻¹' V) = closure (g ⁻¹' V) := by
+    ext x
+    rw [mem_closure_iff, mem_closure_iff]
+    exact forall_congr' fun U ↦ forall_congr' fun hU ↦ forall_congr' fun _ ↦ by
+      rw [meets_graph_iff ha hb hf of' hU hv.isOpen, meets_graph_iff ha hb hg og hU hv.isOpen, he]
+  exact (isRegularOpen_iff.mp (hv.preimage hf of')).symm.trans
+    ((congrArg interior hc).trans (isRegularOpen_iff.mp (hv.preimage hg og)))
+
+/-- A dense set of size at most the continuum supplies a π-base with at most
+that many members if there is countable π-character at each of its points. -/
+private theorem small_pi [CountablePiCharacter X] (hd : Cardinals.density X ≤ 𝔠) :
+    ∃ T : Set (Set X), #T ≤ 𝔠 ∧
+      ∀ U : Set X, IsOpen U → U.Nonempty → ∃ i : T, IsOpen i.val ∧ i.val.Nonempty ∧ i.val ⊆ U := by
+  obtain ⟨D, hD, hsize⟩ := Cardinals.exists_dense_mk_le_density X
+  choose L hl hc using fun d : D ↦ CountablePiCharacter.out d.val
+  refine ⟨⋃ d, L d, (mk_iUnion_le L).trans (mul_le_of_le aleph0_le_continuum
+    (hsize.trans hd) (ciSup_le' fun d ↦ (le_aleph0_iff_set_countable.mpr (hc d)).trans
+      aleph0_le_continuum)), ?_⟩
+  intro U hu hn
+  obtain ⟨x, hx, hxD⟩ := hD.inter_open_nonempty U hu hn
+  obtain ⟨W, hw, hs⟩ := (hl ⟨x, hxD⟩).2 U hu hx
+  obtain ⟨ho, hne⟩ := (hl ⟨x, hxD⟩).1 W hw
+  exact ⟨⟨W, mem_iUnion.mpr ⟨⟨x, hxD⟩, hw⟩⟩, ho, hne, hs⟩
+
+/-- The orbit, a graph relation and a label in a finite fiber determine a point. -/
+theorem torsion_pi [SemiregularSpace X] [CountablePiCharacter X]
+    [TorsionHomeomorphismGroup X] [FinitelyManyOrbitsSpace X]
     (hd : Cardinals.density X ≤ 𝔠) : #X ≤ 2 ^ 𝔠 := by
-  have := FinitelyManyOrbitsSpace.out (X := X)
-  have hle := aleph0_le_continuum.trans (cantor 𝔠).le
-  exact card_bound_of_dense_codes hd (mk_le_aleph0.trans hle) fun x ↦
-    (le_aleph0_iff_set_countable.mpr (NetworkMultiplicity.torsion x)).trans hle
+  obtain ⟨T, hsize, hbase⟩ := small_pi hd
+  let A : T → Set X := Subtype.val
+  have hb (V : Set X) (hv : IsOpen V) (hn : V.Nonempty) :
+      ∃ j, (A j).Nonempty ∧ A j ⊆ V := by
+    obtain ⟨j, _, hj⟩ := hbase V hv hn
+    exact ⟨j, hj⟩
+  let q := Quotient.mk (homeoOrbitSetoid X)
+  have hmove (x : X) : ∃ f : X ≃ₜ X, f (q x).out = x := Quotient.exact (Quotient.out_eq (q x))
+  choose move hm using hmove
+  let R := fun x ↦ rectangles A A (move x)
+  have hclass {x y : X} (he : q x = q y) (hr : R x = R y) : 𝓝 x = 𝓝 y := by
+    have hmem (V : Set X) (hv : IsRegularOpen V) : x ∈ V ↔ y ∈ V := by
+      have eq := regularOpen_preimage_eq hbase hb (move x).continuous (move x).isOpenMap
+        (move y).continuous (move y).isOpenMap hr hv
+      have h := Set.ext_iff.mp eq (q x).out
+      simp only [mem_preimage, hm] at h
+      rwa [he, hm] at h
+    apply inseparable_iff_forall_isOpen.mpr
+    intro U hu
+    have htest (z : X) : z ∈ U ↔ ∃ V, IsRegularOpen V ∧ z ∈ V ∧ V ⊆ U := by
+      refine ⟨fun hz ↦ ?_, fun ⟨_, _, hz, hs⟩ ↦ hs hz⟩
+      exact SemiregularSpace.isTopologicalBasis.exists_subset_of_mem_open hz hu
+    rw [htest, htest]
+    constructor
+    · rintro ⟨V, hv, hx, hs⟩
+      exact ⟨V, hv, (hmem V hv).mp hx, hs⟩
+    · rintro ⟨V, hv, hy, hs⟩
+      exact ⟨V, hv, (hmem V hv).mpr hy, hs⟩
+  have hnum (F : Filter X) : ∃ f : {x : X | 𝓝 x = F} → ℕ, Function.Injective f := by
+    have : Finite {x : X | 𝓝 x = F} := HomeoGroups.finite_fiber_torsion F
+    exact Countable.exists_injective_nat _
+  choose label hinj using hnum
+  let num := fun x : X ↦ label (𝓝 x) ⟨x, rfl⟩
+  have convert_label (x : X) (F : Filter X) (hx : 𝓝 x = F) :
+      num x = label F ⟨x, hx⟩ := by subst F; rfl
+  let data := fun x ↦ (q x, R x, num x)
+  have hi : Function.Injective data := by
+    intro x y h
+    obtain ⟨he, hr, hn⟩ := Prod.mk.inj h |>.imp_right Prod.mk.inj
+    have hxy := hclass he hr
+    rw [convert_label x (𝓝 y) hxy] at hn
+    exact congrArg Subtype.val (hinj (𝓝 y) hn)
+  have : Finite (Quotient (homeoOrbitSetoid X)) := FinitelyManyOrbitsSpace.out
+  have hw := aleph0_le_continuum.trans (cantor 𝔠).le
+  refine (mk_le_of_injective hi).trans ?_
+  simp only [mk_prod, mk_nat, lift_id, lift_aleph0, mk_set, lift_uzero]
+  exact mul_le_of_le hw (mk_le_aleph0.trans hw) (mul_le_of_le hw
+    (power_le_power_left two_ne_zero (mul_le_of_le aleph0_le_continuum hsize hsize)) hw)
 
 end TopologyByExample.OrbitRestrictions
