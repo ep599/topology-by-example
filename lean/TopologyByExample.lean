@@ -2295,6 +2295,14 @@ public import TopologyByExample.Theorems.OrbitHeight
 public import TopologyByExample.Theorems.OrbitIntervals
 public import TopologyByExample.Theorems.PeriodicComparison
 public import TopologyByExample.Theorems.OrbitRestrictions
+public import TopologyByExample.Spaces.PairedFanExtent
+public import TopologyByExample.Spaces.ReverseOrdinalComb
+public import TopologyByExample.Spaces.UpperSetSumExtent
+public import TopologyByExample.Theorems.FiniteSubsetExtent
+public import TopologyByExample.Theorems.OrbitPiCardinality
+public import TopologyByExample.Theorems.PrivateSize
+public import TopologyByExample.Theorems.PrivateWeaklyLindelof
+public import TopologyByExample.Theorems.UnmarkedEuler
 public import TopologyByExample.Theorems.OrderConnectedIntervals
 public import TopologyByExample.Theorems.OrderCovers
 public import TopologyByExample.Theorems.OrderExtra
